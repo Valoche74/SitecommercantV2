@@ -5,27 +5,33 @@ Le site public de **Perify**, pour les commerçants prospects. Il tient en **4 p
 
 | page | fichier | adresse |
 |---|---|---|
-| 1 — Accueil | `index.html` (+ `accueil.css`, `eventail.css`, `eventail.js`, `bandes.css`, `bandes.js`) | `/` |
+| 1 — Accueil | `index.html` (+ `accueil.css`, `eventail.css`, `eventail.js`, `bandes.css`, `bandes.js`, `illus.css`, `illus.js`) | `/` |
 | 2 — Comment ça marche | `comment-ca-marche.html` (+ `comment.css`) | `/comment-ca-marche` |
 | 3 — Ce que vous pilotez | `ce-que-vous-pilotez.html` (+ `pilotez.css`) | `/ce-que-vous-pilotez` |
 | 4 — Essai gratuit (+ « Qui est derrière », questions) | `essai-gratuit.html` (+ `essai.css`, `essai.js`) | `/essai-gratuit` |
 | Faites le calcul (**plus aucun lien** depuis le 30/10 : Valentin le trouve « pas intuitif » ; la page reste en ligne pour les liens déjà envoyés, dont le mail de relance de `commercial/prospection-28-09/PROSPECTION.md`) | `calculateur.html` (+ `calculateur.css`, `calcul.js`) | `/calculateur` |
 | Aide, mentions légales | `aide.html`, `mentions-legales.html` (rien d'autre que `site.css`) | `/aide`, `/mentions-legales` |
 
+Les sept pages chargent en plus **`charte.css` en dernier** (la charte verte : couleurs et formes de la marque).
+
 HTML / CSS / JS simple, sans framework ni build. Hébergé sur Vercel (`cleanUrls` : liens internes sans
 `.html`), déploiement à chaque push sur `main`. Le propriétaire, Valentin CARRILLO (deux r), n'est pas
 développeur : écris-lui en français simple. Les `.md` ne sont pas publiés (`.vercelignore`), mais le dépôt
-GitHub est **public** : rien d'interne dans les commentaires HTML.
+GitHub est **public** : rien d'interne dans les commentaires HTML, CSS ou JS (ni prénom, ni nom d'outil ou de
+session, ni date de décision) ; d'anciens fichiers en ont encore, ne pas en ajouter.
 
 ## Refonte A (30/10/2026, direction choisie par Valentin : « clair, au plus près de TheGiftsClub »)
 Validée sur la maquette `/maquette-a` (retirée depuis : l'accueil l'a remplacée ; étude, comparatif et prototype :
 `EN-COURS/IMAGE/livraisons/2026-10-30-refonte-perify/`). Elle **remplace** les règles « V3 » (alternance blanc /
 crème, nuit en haut de page) et « accueil simplifié » d'avant.
-- **Un seul fond clair** pour toutes les pages (`#F8F9FE`) ; la **nuit `#1B1F3B`** ne sert qu'à la **barre du haut**
-  et au **pied**. Au plus **une bande teintée** par page (`#F0F2FC`, classe `.teinte`) : les jeux (accueil), « En
-  chiffres » (page 2), « Qui est derrière » (page 4). Les captures sont posées sur une **plaque teintée** (`.cadre-visuel`),
-  le bloc « Essai » de fin de page est une plaque teintée centrée, le formulaire et le calculateur sont des **cartes blanches**.
-- **Plus jamais** : crème `#FFF8F0` en fond, halo, grain, mot surligné (marqueur), mot-clé coloré, étiquette en capitales
+- **Un seul fond clair** pour toutes les pages (la crème de la charte verte, `#FEFCE8`) ; le **vert sapin `#14532D`**
+  ne sert qu'à la **barre du haut**, au **menu téléphone**, au **pied** et aux étiquettes du héros. Au plus **une bande
+  teintée** par page (`#F3F8CF`, classe `.teinte`, deux tampons vides en pointillé qui sortent du cadre) : les jeux
+  (accueil), « En chiffres » (page 2), « Qui est derrière » (page 4). Les captures sont posées sur une **plaque teintée**
+  (`.cadre-visuel`), le bloc « Essai » de fin de page est une plaque teintée centrée, le formulaire et le calculateur sont
+  des **cartes blanches** (`#FFFEF7`).
+- **Plus jamais** : l'orange et le bleu nuit pour Perify (remplacés par la charte verte), les images en relief (3D),
+  la crème orangée `#FFF8F0`, halo, grain, mot surligné (marqueur), mot-clé coloré, étiquette en capitales
   espacées au-dessus des titres, mot qui défile, bordure lumineuse, apparitions au
   défilement, compteurs qui roulent tout seuls, entrée animée des morceaux de carte. Seules indications au-dessus d'un
   titre : le **nom de la page** en petit (`.page-nom`, casse normale) et les pastilles « Nouveau », « Sur iPhone »,
@@ -40,27 +46,39 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   relance les deux bandes (caché par `hidden` si le script ne tourne pas). Rien dans les bandes ne prend le focus.
   Mouvement réduit : rien ne défile, une seule copie à la ligne, sans étoile, pas de bouton d'arrêt. `.bande` garde
   `overflow:hidden` + `max-width:100%` et n'est jamais posée dans une grille. Style de la bande des métiers : grands mots
-  et étoile ; la classe `bande-capitales` en plus donne la variante petites capitales et point.
-- **Orange `#FF6B2C` = le bouton principal, UN par écran**, texte nuit (5,7:1) ; seule autre trace d'orange plein :
-  le petit signe décoratif entre deux métiers de la bande des métiers (étoile en style A, point en variante B). Le bouton
-  de la barre du haut est **toujours en contour** (orange sur la nuit) : il ne fait jamais un second bouton plein (plus de `.essai-cache`).
-  Les autres boutons sont `.btn-second` (contour nuit). Orange texte `#C2410C` : erreurs et anneau de focus seulement.
+  et l'étincelle verte du logo (`#22C55E`) entre deux métiers ; la classe `bande-capitales` en plus donne la variante
+  petites capitales et point.
+- **La charte verte** (choisie par Valentin le 27/11/2026, « style 2 ») : vert sapin `#14532D`, vert `#22C55E`, citron
+  `#BEF264`, crème `#FEFCE8`, ardoise `#0F172A`. **Citron = le bouton principal, UN par écran** : texte ardoise (13,7:1),
+  **cerné d'ardoise avec une ombre décalée nette** (`4px 4px 0`, `2px 2px` à l'appui), survol `#CDF583`. Le bouton de
+  la barre du haut est **toujours en contour** (citron sur le sapin) : il ne fait jamais un second bouton plein (plus de
+  `.essai-cache`). Les autres boutons sont `.btn-second` (contour ardoise). Ce qui se lit : ardoise sur crème, blanc,
+  citron ou vert ; crème ou citron sur le sapin. Ce qui ne se lit pas : le citron ou le vert `#22C55E` en texte sur le
+  clair (un texte vert prend `#166534` ou le sapin), du blanc sur le citron ou le vert. Signes de la marque : l'étincelle
+  verte (entre deux métiers, deux dans le décor du héros), le tampon citron coché cerné d'ardoise (numéros du parcours,
+  rangée du pied), le tampon vide en pointillé (décor du héros, bande teintée). Rouge `#B42318` : erreurs seulement ;
+  anneau de focus `#15803D` sur le clair, citron sur le sapin. Référence de la marque (logos, nuancier, signes) :
+  `IMAGE/livraisons/2026-11-27-charte-verte/marque/CHARTE.md`.
 - **Polices** : Plus Jakarta Sans 800 (titres, chiffres) + Inter (texte), servies par `polices/`. Titres à peine
   resserrés (`-0.012em`, compensé entre les mots) : jamais de mots collés.
 - **L'accueil** = la maquette A : héros centré (titre, phrase, bouton, une ligne) → la vraie carte Wallet et quatre
-  morceaux de la carte autour (`img/carte-*.webp`) → la bande des métiers → « Ça marche avec » (noms en texte, en
+  morceaux de la carte autour (`img/carte-*.webp` : captures de la carte de démonstration aux couleurs vertes de Perify,
+  aucun commerce nommé ; le téléphone `carte-wallet.webp` montre encore la carte du Bap's) sur un décor de la marque
+  (grand tampon, tampon vide, deux étincelles) → la bande des métiers → « Ça marche avec » (noms en texte, en
   pastilles qui défilent) → **les présentoirs (éventail) AVANT la vidéo** (demande de Valentin) → vidéo → parcours
-  (4 images `img/scenes/`) → jeux + le bouton « Voir nos outils »
+  (4 dessins vivants) → jeux (3 dessins vivants) + le bouton « Voir nos outils »
   (bande teintée) → ce que vous pilotez → l'essai avec les photos du présentoir et « Une seule personne… » → questions.
   **Ordinateur (64rem et plus)** : le premier écran montre titre, phrase, bouton ET le téléphone en entier (QR compris)
   avec ses quatre morceaux, **dans une fenêtre réelle de 650 px de haut ou plus** (mesuré le 30/10 : 1440 × 900,
   1440 × 789 — ce qu'un écran « 1440 × 900 » laisse au navigateur —, 1536 × 730, 1280 × 720, 1366 × 657, 1024 × 768).
   La largeur du téléphone `--tel` suit la HAUTEUR de la fenêtre ; sous 950 px de haut, le héros se resserre (titre
   jusqu'à 3rem, la note à côté du bouton) ; taille et place des morceaux sont des multiples de `--tel`, les légendes
-  ne touchent jamais le téléphone (formules : `_GABARIT.md` § 10). Sous ~650 px de haut, le bas du téléphone passe
+  ne touchent jamais le téléphone (formules : `_GABARIT.md` § 10 ; celles des tampons et de la roue sont reprises à la
+  fin de `charte.css`, les tampons de la carte étant sur deux rangs). Sous ~650 px de haut, le bas du téléphone passe
   sous la ligne (150 px de large au minimum). **Tablette et téléphone (moins de 64rem)** : la roue et le cadeau se
-  posent au pied du téléphone (sur la zone du QR), la barre de tampons dessous, entière ; rien ne recouvre les deux
-  cartes ; légendes et invitation à l'avis retirées.
+  posent au pied du téléphone (sur la zone du QR), les tampons (deux rangs) dessous, entiers ; le plateau est en
+  `100 / 150` (`charte.css`) ; rien ne recouvre les deux cartes ni un autre morceau ; légendes et invitation à l'avis
+  retirées. Mesuré le 13/12 à seize fenêtres de 1920 × 1080 à 320 × 568 : aucun recouvrement.
 - **Rythme des fonds, page par page** : accueil = fond clair partout, sauf les jeux + « Voir nos outils » (bande
   teintée) ; la bande des métiers entre deux filets ; l'essai et les questions séparés par un filet. Page 2 = chapeau,
   étapes (plaques teintées), « En chiffres » (bande teintée), bloc Essai, Suite. Page 3 = chapeau, quatre modules
@@ -68,18 +86,36 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   texte + formulaire (carte blanche), « Qui est derrière » (bande teintée), questions, « Retour à l'accueil ».
   Calculateur = chapeau, la carte blanche du calcul (résultats sur sa partie teintée), bloc Essai, Suite. Aide et
   mentions = une colonne de lecture, leurs `.bloc` en cartes blanches.
-- Les images `img/scenes/*.webp` (4 du parcours, 3 jeux ; fond transparent) sont des images en relief faites par la
-  session Design (13/11, `IMAGE/livraisons/2026-11-13-bandeaux-et-images-en-relief/`) ; elles remplacent les dessins à
-  plat (SVG) du 29/10. Ce sont des illustrations, pas des captures du produit : aucun texte, aucun visage, aucun QR
-  lisible (vérifié par décodage). Pour en changer une : nouvelle génération côté Design, jamais de retouche dans le
-  dépôt. Les trois jeux sont au même niveau, sans badge (faits sur mesure ; au 29/10 seule la roue existe dans le produit).
+- **Les dessins vivants** (4 étapes du parcours, 3 jeux) : des dessins 2D au trait de la charte verte, faits par la
+  session Design (`IMAGE/livraisons/2026-11-27-charte-verte/`) ; ils remplacent les images en relief du 13/11. Chacun
+  est une **pile de calques transparents de même taille** (`img/scenes/calques/<dessin>-<n>-<mouvement>.webp`, et leur
+  version 480 px pour le `srcset`) dans un `<span class="illu">`. `illus.css` fait bouger certains calques (la roue
+  tourne deux tours toutes les 8 s, les boîtes sautent, les confettis flottent…) en partant du dessin au repos et en y
+  revenant ; `illus.js` met en pause les dessins hors de l'écran. Sans script : tous les calques sont posés d'emblée
+  (rien d'invisible), ils bougent en continu. Mouvement réduit : le dessin au repos, rien ne bouge. **Pas d'arrêt à la
+  souris, au doigt ni au clavier** pour l'instant (les bandes en ont un) : point ouvert au regard de WCAG 2.2.2, comme
+  la rangée de tampons du pied qui « pulse » toutes les 7 s. Ce sont des illustrations, pas des captures du produit :
+  aucun texte, aucun visage, aucun QR lisible (vérifié par décodage). Pour en changer un : nouveau dessin côté Design,
+  jamais de retouche dans le dépôt. Les composites `img/scenes/*.webp` (un dessin entier, d'avant les calques) et le
+  dessin `carte-tampons` (`img/scenes/carte-tampons*.webp`, `calques/carte-tampons-*`) sont dans le dépôt mais **appelés
+  par aucune page**. Les trois jeux sont au même niveau, sans badge (faits sur mesure ; au 29/10 seule la roue existe
+  dans le produit).
 
 ## Le socle commun
 - **`site.css`, LA feuille commune** de toutes les pages : polices (`@font-face`), jetons, en-tête + menu téléphone,
   boutons, sections (`.section`, `.teinte`, `.filet`, `.page-tete`), plaque des visuels, liste cochée, pastilles,
   bloc « Essai » de fin de page, lien « Suite », questions, champs, pied, et les **pages de texte** (aide, mentions :
   `<body class="page-texte">`, leurs classes d'origine `.mono`, `.chapeau`, `.bloc`, `.actions`). `doc.css` n'existe
-  plus. Chaque page ajoute sa feuille (tableau ci-dessus) ; `eventail.css` est l'éventail des présentoirs.
+  plus. Chaque page ajoute sa feuille (tableau ci-dessus) ; `eventail.css` est l'éventail des présentoirs ; `illus.css`
+  et `illus.js` les dessins vivants de l'accueil.
+- **`charte.css`, chargée EN DERNIER par les sept pages** (après leurs scripts) : elle donne sa valeur verte à chacun des
+  23 jetons de couleur de `site.css` (les valeurs écrites dans `site.css` ne s'affichent plus) et en ajoute 7
+  (`--color-sombre`, `--color-marque`, `--color-etincelle`, `--color-erreur-fond`, `--tampon-fond`, `--tampon-texte`,
+  `--color-voile`) ; elle recouvre les couleurs encore écrites en dur dans `site.css`, `bandes.css`, `eventail.css` et
+  `essai.css` ; elle pose les formes de la marque (bouton cerné, étincelles, tampons, décor du héros, cercles de la bande
+  teintée, rangée de tampons du pied) et, en fin de fichier, la place des morceaux du héros. **Une couleur se change dans
+  `charte.css`.** Chemin propre, plus tard : reporter ces jetons dans le `:root` de `site.css` et alléger `charte.css`.
+  `consentement.js` lit les mêmes jetons (chacun avec sa valeur de secours).
 - **`site.js`** : le menu téléphone (un `<details>` qui s'ouvre sans script ; le script le referme avec Échap, un clic
   dehors, un lien), `window.PerifySite.mouvementReduit`, `window.PerifyCompteur` (pour `calcul.js`), l'e-mail assemblé
   (`#lienMail`, `[data-mail]`, `window.PerifyMail`). `accueil.js` et `parcours.css` n'existent plus.
@@ -108,15 +144,25 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   **`#essai-demande` porte `data-clarity-mask="true"`** (obligatoire : Clarity masque tout le bloc, y compris le lien
   e-mail de l'écran d'échec qui contient la demande ; sans lui, la demande partirait chez Clarity pour les visiteurs
   qui ont accepté). Sur la page 4, les liens « Essai gratuit » (barre, menu, pied) visent `#essai-demande`, jamais
-  `/essai-gratuit` (un rechargement vide ce qui est tapé). Contour des champs `#868A9F` (3:1 au moins).
+  `/essai-gratuit` (un rechargement vide ce qui est tapé). Contour des champs `--color-champ` `#8B8F90` (3:1 au moins).
   **Brouillon (31/10)** : sur l'iPhone de Valentin, la saisie s'est perdue malgré ces liens. `essai.js` garde donc ce qui
   est tapé dans l'onglet (`sessionStorage`, clé `perify-essai-brouillon`, jamais le piège `site_web`), le remet au
   retour sur la page (champs vides seulement), et l'oublie dès la réussite de l'envoi.
   Aucun autre service tiers sans accord.
-- **Couleurs** : nuit `#1B1F3B`, orange `#FF6B2C` (boutons), orange clair `#FF8A4C` (survol, focus sur la nuit),
-  orange texte `#C2410C` (erreurs, focus sur le clair), fond `#F8F9FE`, bande `#F0F2FC`, cartes `#FDFDFF`. **Plus de
-  jaune** (retiré le 24/09), **plus de crème** en fond (30/10) : toute couleur par défaut d'un composant modèle (jaune,
-  violet, bleu, cyan) est remplacée. Couleurs en hexadécimal (pas d'OKLCH : un vieux téléphone n'afficherait rien).
+- **Couleurs : les jetons de `charte.css`** (la charte verte). Fond `--color-paper` crème `#FEFCE8`, bande
+  `--color-paper-2` `#F3F8CF`, cartes `--color-paper-3` `#FFFEF7` ; texte `--color-ink` ardoise `#0F172A`,
+  `--color-ink-2` `#4A525D`, `--color-muted` `#686D74` ; filets `#DDDDCF` et `#C5C6BD` ; contour des champs `#8B8F90` ;
+  sombre `--color-sombre` vert sapin `#14532D` (barre, menu, pied, étiquettes : `--color-ink` y vaut le sapin), survol
+  sur le sapin `--color-nuit-2` `#2C613E`, textes clairs `#FEFCE8` et `#C6D3B9`, filet `#416F4B` ; bouton
+  `--color-accent` citron `#BEF264` (survol `#CDF583`, texte ardoise) ; marque et étincelle `#22C55E` ; tampons
+  `--tampon-fond` citron, `--tampon-texte` ardoise ; erreurs `--color-orange-texte` (nom d'avant, valeur rouge `#B42318`)
+  sur `--color-erreur-fond` `#FEF0EC` ; focus `--color-focus` `#15803D` (sur le clair) et `--color-focus-nuit` citron
+  (sur le sapin) ; liserés `#DDF3D2` et `#E3F6A6`. Vingt-deux contrastes mesurés, tous ≥ 4,5:1 pour un texte et ≥ 3:1
+  pour un contour (`IMAGE/livraisons/2026-11-27-charte-verte/POUR-LA-DEV/site/contrastes.md`). **Plus d'orange ni de bleu
+  nuit pour Perify** ; les couleurs d'un commerce sur ses propres visuels (présentoirs, affiches) restent les siennes.
+  **Plus de jaune** pur (retiré le 24/09 ; le citron de la charte en est distinct), plus de crème orangée : toute couleur
+  par défaut d'un composant modèle (jaune, violet, bleu, cyan) est remplacée. Couleurs en hexadécimal (pas d'OKLCH : un
+  vieux téléphone n'afficherait rien).
 - **Vraies images seulement** (`img/` : visuels Photoshop de Valentin en WebP, captures des vraies pages,
   éléments de la vraie carte) ; jamais de maquette de téléphone dessinée en HTML/CSS, jamais de police à
   empattements « style IA ». Sources hors dépôt (`IMAGE/ressources/valentin-24-09/`,
@@ -124,9 +170,10 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   un **boîtier** d'iPhone récent généré par Higgsfield (écran vert), dans lequel on pose un VRAI écran (visuel de
   Valentin ou capture d'une vraie page) ; jamais un écran, un texte ou un QR inventés par l'IA. Sources et script :
   `IMAGE/livraisons/2026-10-30-refonte-perify/iphone-recent/`.
-  **Exception (13/11, demande de Valentin)** : les sept illustrations en relief `img/scenes/*.webp` (Higgsfield, parcours
-  et jeux), sans texte, sans visage, sans QR lisible ; leurs écrans de téléphone sont dessinés, donc elles ne sont jamais
-  présentées comme des captures du produit. Ni cette exception ni celle du boîtier ne s'étendent à un autre visuel.
+  **Exception (charte verte, demande de Valentin)** : les sept dessins vivants `img/scenes/calques/` (dessins 2D générés
+  côté Design, parcours et jeux ; ils remplacent les illustrations en relief du 13/11), sans texte, sans visage, sans QR
+  lisible ; leurs écrans de téléphone sont dessinés, donc ils ne sont jamais présentés comme des captures du produit.
+  Ni cette exception ni celle du boîtier ne s'étendent à un autre visuel.
 - **QR** : celui d'un **présentoir** pouvait rester net (décision de Valentin, 26/09) — **01/10 : flouté sur
   les 8 images** (site ca1118b) parce que ces QR menaient à baps.perify.app et falman.perify.app (un visiteur créait
   une vraie carte chez eux) ; le flou « rendait trop mal » → **remplacé le soir même par un QR NET vers perify.app**
@@ -137,6 +184,8 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   (`img/carte-wallet.webp`, 30/10 au soir : l'écran du visuel « Carte wallet iphone » de Valentin dans l'iPhone
   Higgsfield, même boîte 680 × 1284) porte un QR vectoriel vers perify.app, sans numéro de carte (« BAP-… » retiré).
   L'affiche de la boulangerie (`presentoir-digital-6.webp`, 30/10) menait à falman.perify.app : QR remplacé, même règle.
+  Les huit captures de la charte verte (quatre morceaux du héros, deux iPhone de l'espace commerçant, la roue et les
+  tampons de la page 2) ne portent aucun code lisible ; dans le héros, seul le téléphone porte un QR lisible (perify.app).
 - Les captures d'écran avec des chiffres portent « Données de démonstration. » (accueil : « Captures de la vraie
   carte, données de démonstration. », aussi sous les trois étapes de la page 2 depuis le 30/10).
 - Les badges Apple / Google ne servent jamais de décoration ; dans « Ça marche avec », les noms sont écrits
@@ -160,7 +209,8 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   page, invisible au Chrome simulé — JOURNAL-BUGS, 29/10) ; `overflow-x: clip` (et non hidden) sur `html` ET `body`,
   précédé d'un `overflow-x: hidden` de repli (lu seulement par un Safari d'avant la version 16, qui ignore `clip`).
   Un bloc dont tous les enfants sont en absolu et qui tient sa hauteur d'`aspect-ratio` a un repli sans lui (le
-  plateau du héros : `::before` à 132 %).
+  plateau du héros : `::before` à 132 % dans `accueil.css`, 150 % depuis la charte verte ; c'est la dernière règle de
+  `charte.css`, qui efface pour ces navigateurs le décor posé sur ce même `::before` ; les dessins vivants : `.illu::before`).
 - Commentaires en **français**. Fins de ligne : LF partout (y compris aide et mentions).
 
 ## Vérifier
@@ -179,6 +229,9 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   et le héros de l'accueil n'avait pas sa taille réelle. Capture téléphone réelle d'une page :
   `node _outils/apercu-mobile.mjs <page> <sortie.png>`. Le premier écran se vérifie aussi aux hauteurs RÉELLES d'un
   navigateur (1440 × 789, 1536 × 730, 1366 × 657, 1280 × 720), pas seulement à 1440 × 900.
+- La porte et `captures-vitrine.mjs` visent la copie principale `site vitrine` (main). Pour une branche dans un
+  worktree : une copie adaptée de l'outil HORS du dépôt, et jamais d'écriture dans `IMAGE/apercus/vitrine-4-pages/final/`
+  depuis une branche. `_outils/serveur-statique.mjs` sert `/aide` (sans `.html`) comme un téléchargement : viser `aide.html`.
 - **Débordement horizontal** : avec `overflow-x: clip` sur `html` et `body`, `scrollWidth` ne montre plus rien ; il faut
   mesurer les bords des éléments (aucun ne doit sortir de l'écran hors d'un bloc qui se rogne lui-même, comme
   l'éventail) à 320, 375, 768, 1024 et 1440 px.

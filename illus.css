@@ -1,0 +1,74 @@
+/* ─────────────────────────────────────────────────────────────
+   PERIFY — illus.css, les dessins vivants
+   Chargée après accueil.css. Un dessin = une pile de calques de même taille :
+
+     <span class="illu">
+       <img class="illu-fond"   …>   immobile
+       <img class="illu-tourne" style="--ox:27.7%;--oy:40.1%" …>   la roue, autour de son centre
+       …
+     </span>
+
+   Tous les calques sont posés d'emblée, à leur place : rien ne dépend d'une animation ni d'un script
+   pour être visible. Chaque mouvement part du dessin au repos et y revient. illus.js met en pause les
+   dessins qui ne sont pas à l'écran (classe hors-ecran) ; sans lui, ils bougent en continu.
+   Mouvement réduit : aucun mouvement, le dessin au repos.
+   ───────────────────────────────────────────────────────────── */
+.illu{position:relative;display:block;width:100%;aspect-ratio:4 / 3}
+.illu > img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform-origin:var(--ox,50%) var(--oy,50%);
+  animation-duration:8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+.illu.hors-ecran > img{animation-play-state:paused}
+.jeu .illu{aspect-ratio:300 / 220}
+/* repli pour un navigateur sans aspect-ratio (Safari avant 15) */
+@supports not (aspect-ratio:1){
+  .illu::before{content:"";display:block;padding-top:75%}
+  .jeu .illu::before{padding-top:73.33%}
+}
+@media (max-width:40rem){
+  .etape .illu,.jeu .illu{grid-row:1 / span 2}
+}
+
+/* la roue : deux tours puis l'arrêt, toutes les 8 s */
+.illu-tourne{animation-name:illu-tourne}
+@keyframes illu-tourne{
+  0%,6%{transform:rotate(0);animation-timing-function:cubic-bezier(.3,0,.12,1)}
+  58%,100%{transform:rotate(720deg)}
+}
+/* le pointeur tressaute pendant que la roue tourne */
+.illu-pointe{animation-name:illu-pointe}
+@keyframes illu-pointe{
+  0%,6%,58%,100%{transform:rotate(0)}
+  11%{transform:rotate(-13deg)}16%{transform:rotate(7deg)}21%{transform:rotate(-12deg)}26%{transform:rotate(6deg)}
+  31%{transform:rotate(-10deg)}36%{transform:rotate(5deg)}42%{transform:rotate(-7deg)}48%{transform:rotate(3deg)}53%{transform:rotate(-3deg)}
+}
+/* une carte qui penche à peine */
+.illu-penche{animation-name:illu-penche;animation-duration:7s}
+@keyframes illu-penche{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-1.6deg) translateY(-1.2%)}}
+/* les boîtes sautent l'une après l'autre ; le cadeau gagné saute quand la roue s'arrête */
+.illu-saute-1,.illu-saute-2,.illu-saute-3,.illu-saute-gain{animation-name:illu-saute}
+.illu-saute-2{animation-delay:.9s}
+.illu-saute-3{animation-delay:1.8s}
+.illu-saute-gain{animation-delay:4.7s}
+@keyframes illu-saute{
+  0%,26%,100%{transform:translateY(0) scale(1)}
+  4%{transform:translateY(0) scale(1.04,.95)}
+  10%{transform:translateY(-6%) scale(.98,1.03)}
+  16%{transform:translateY(0) scale(1.03,.96)}
+  21%{transform:translateY(-1.6%) scale(1)}
+}
+/* une étiquette, une notification : elles planent */
+.illu-plane{animation-name:illu-plane;animation-duration:5s}
+@keyframes illu-plane{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.4%)}}
+/* la pastille de validation bat */
+.illu-bat{animation-name:illu-bat;animation-duration:4s}
+@keyframes illu-bat{0%,68%,100%{transform:scale(1)}80%{transform:scale(1.14)}90%{transform:scale(.97)}}
+/* le client marche */
+.illu-marche{animation-name:illu-marche;animation-duration:1.5s}
+@keyframes illu-marche{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.1%)}}
+/* confettis et étincelles : deux groupes qui dérivent à contretemps */
+.illu-flotte-a{animation-name:illu-flotte;animation-duration:6s}
+.illu-flotte-b{animation-name:illu-flotte;animation-duration:7.5s;animation-direction:reverse;animation-delay:-2s}
+@keyframes illu-flotte{0%,100%{transform:translate(0,0)}33%{transform:translate(.9%,-1.7%)}66%{transform:translate(-.8%,1.2%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .illu > img{animation:none}
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Perify — la carte de fidélité qui vit dans le téléphone de vos clients</title>
 <meta name="description" content="Un seul QR sur votre comptoir : vos clients ajoutent leur carte de fidélité à Apple Wallet ou Google Wallet sans installer d’appli, cumulent leurs tampons, reçoivent vos offres et laissent un avis Google au passage.">
-<meta name="theme-color" content="#1B1F3B">
+<meta name="theme-color" content="#14532D">
 <link rel="canonical" href="https://perify.app/">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -26,6 +26,9 @@
 <script src="consentement.js" defer></script>
 <script src="eventail.js" defer></script>
 <script src="bandes.js" defer></script>
+<link rel="stylesheet" href="illus.css">
+<link rel="stylesheet" href="charte.css">
+<script src="illus.js" defer></script>
 </head>
 <body>
 
@@ -68,23 +71,21 @@
 
     <figure class="scene">
       <div class="scene-plateau">
-        <!-- Écran : visuel de Valentin (deux cartes dans l'app Cartes), posé dans un iPhone récent généré par Higgsfield (30/10).
-             Le QR du bas est celui de perify.app, jamais celui d'une carte client ; le numéro de carte est retiré. -->
         <img class="scene-tel" src="img/carte-wallet.webp" width="680" height="1284" fetchpriority="high"
              alt="Deux cartes de fidélité dans l’app Cartes d’un iPhone : une carte Perify et celle du Bap’s, deux tampons sur six et une boisson à récupérer">
         <figure class="morceau morceau-tampons">
-          <img src="img/carte-tampons.webp" width="720" height="145" alt="La barre de tampons de la carte : plus que 3 tampons pour des frites, 7 sur 10">
+          <img src="img/carte-tampons.webp" width="720" height="309" alt="Les tampons de la carte : sept tampons sur dix">
           <figcaption class="etiquette">Un tampon à chaque passage</figcaption>
         </figure>
         <figure class="morceau morceau-roue">
-          <img src="img/carte-roue.webp" width="440" height="440" alt="La roue de la carte du Bap’s : tacos, frites et boisson à gagner">
+          <img src="img/carte-roue.webp" width="440" height="440" alt="La roue de la carte : un croissant, une baguette ou une pâtisserie à gagner">
           <figcaption class="etiquette">Un tour de roue par carte</figcaption>
         </figure>
         <figure class="morceau morceau-cadeau">
-          <img src="img/carte-cadeau.webp" width="520" height="353" alt="L’écran « Vous avez gagné » de la carte : une boisson, produit à présenter en caisse">
+          <img src="img/carte-cadeau.webp" width="520" height="238" alt="L’écran « Vous avez gagné » de la carte : un croissant, produit à présenter en caisse">
         </figure>
         <figure class="morceau morceau-avis">
-          <img src="img/carte-avis.webp" width="600" height="239" alt="L’invitation de la carte : laissez votre avis Google et repartez avec un produit offert">
+          <img src="img/carte-avis.webp" width="600" height="205" alt="L’invitation de la carte : laissez votre avis Google et repartez avec un produit offert">
           <figcaption class="etiquette">Un avis Google au passage</figcaption>
         </figure>
       </div>
@@ -175,7 +176,7 @@
     </div>
   </section>
 
-  <!-- LE PARCOURS : quatre images en relief, fond transparent (img/scenes/*.webp). -->
+  <!-- LE PARCOURS : quatre dessins vivants (illus.css, illus.js), chacun une pile de calques transparents (img/scenes/calques/). -->
   <section class="section parcours" aria-labelledby="titre-parcours">
     <div class="container">
       <div class="section-tete centre">
@@ -184,22 +185,41 @@
       </div>
       <ol class="etapes">
         <li class="etape">
-          <img src="img/scenes/parcours-entree.webp" srcset="img/scenes/parcours-entree-480.webp 480w, img/scenes/parcours-entree.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-fond" src="img/scenes/calques/parcours-entree-1-fond.webp" srcset="img/scenes/calques/parcours-entree-1-fond-480.webp 480w, img/scenes/calques/parcours-entree-1-fond.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-marche" src="img/scenes/calques/parcours-entree-2-arrive.webp" srcset="img/scenes/calques/parcours-entree-2-arrive-480.webp 480w, img/scenes/calques/parcours-entree-2-arrive.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-a" src="img/scenes/calques/parcours-entree-3-flotte-a.webp" srcset="img/scenes/calques/parcours-entree-3-flotte-a-480.webp 480w, img/scenes/calques/parcours-entree-3-flotte-a.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/parcours-entree-4-flotte-b.webp" srcset="img/scenes/calques/parcours-entree-4-flotte-b-480.webp 480w, img/scenes/calques/parcours-entree-4-flotte-b.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          </span>
           <h3>Il entre</h3>
           <p>Le présentoir est posé sur votre comptoir, à vos couleurs. Il le voit en arrivant.</p>
         </li>
         <li class="etape">
-          <img src="img/scenes/parcours-scan.webp" srcset="img/scenes/parcours-scan-480.webp 480w, img/scenes/parcours-scan.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-fond" src="img/scenes/calques/parcours-scan-1-fond.webp" srcset="img/scenes/calques/parcours-scan-1-fond-480.webp 480w, img/scenes/calques/parcours-scan-1-fond.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/parcours-scan-2-flotte-b.webp" srcset="img/scenes/calques/parcours-scan-2-flotte-b-480.webp 480w, img/scenes/calques/parcours-scan-2-flotte-b.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          </span>
           <h3>Il scanne</h3>
           <p>Avec l’appareil photo de son téléphone. Pas d’appli à installer, pas de compte à créer. Au premier scan, il est invité à laisser son avis Google.</p>
         </li>
         <li class="etape">
-          <img src="img/scenes/parcours-joue.webp" srcset="img/scenes/parcours-joue-480.webp 480w, img/scenes/parcours-joue.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-fond" src="img/scenes/calques/parcours-joue-1-fond.webp" srcset="img/scenes/calques/parcours-joue-1-fond-480.webp 480w, img/scenes/calques/parcours-joue-1-fond.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-tourne" src="img/scenes/calques/parcours-joue-2-tourne.webp" srcset="img/scenes/calques/parcours-joue-2-tourne-480.webp 480w, img/scenes/calques/parcours-joue-2-tourne.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy" style="--ox:34.46%;--oy:38.48%">
+            <img class="illu-saute-gain" src="img/scenes/calques/parcours-joue-3-saute-gain.webp" srcset="img/scenes/calques/parcours-joue-3-saute-gain-480.webp 480w, img/scenes/calques/parcours-joue-3-saute-gain.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy" style="--ox:74.89%;--oy:82.89%">
+            <img class="illu-flotte-a" src="img/scenes/calques/parcours-joue-4-flotte-a.webp" srcset="img/scenes/calques/parcours-joue-4-flotte-a-480.webp 480w, img/scenes/calques/parcours-joue-4-flotte-a.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/parcours-joue-5-flotte-b.webp" srcset="img/scenes/calques/parcours-joue-5-flotte-b-480.webp 480w, img/scenes/calques/parcours-joue-5-flotte-b.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          </span>
           <h3>Il joue, il gagne</h3>
           <p>La roue tourne une fois par carte&nbsp;: un produit offert, à venir chercher chez vous.</p>
         </li>
         <li class="etape">
-          <img src="img/scenes/parcours-revient.webp" srcset="img/scenes/parcours-revient-480.webp 480w, img/scenes/parcours-revient.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-fond" src="img/scenes/calques/parcours-revient-1-fond.webp" srcset="img/scenes/calques/parcours-revient-1-fond-480.webp 480w, img/scenes/calques/parcours-revient-1-fond.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-plane" src="img/scenes/calques/parcours-revient-2-plane.webp" srcset="img/scenes/calques/parcours-revient-2-plane-480.webp 480w, img/scenes/calques/parcours-revient-2-plane.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-a" src="img/scenes/calques/parcours-revient-3-flotte-a.webp" srcset="img/scenes/calques/parcours-revient-3-flotte-a-480.webp 480w, img/scenes/calques/parcours-revient-3-flotte-a.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/parcours-revient-4-flotte-b.webp" srcset="img/scenes/calques/parcours-revient-4-flotte-b-480.webp 480w, img/scenes/calques/parcours-revient-4-flotte-b.webp 800w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 80px) / 2), (max-width:90rem) calc((100vw - 224px) / 4), 304px" width="800" height="600" alt="" loading="lazy">
+          </span>
           <h3>Il repart avec sa carte</h3>
           <p>Dans Apple Wallet ou Google Wallet, à côté de sa carte bancaire. Un tampon à chaque passage.</p>
         </li>
@@ -208,7 +228,7 @@
   </section>
 
   <!-- LES JEUX : la bande teintée de la page. Trois jeux au même niveau, sans badge (faits sur mesure).
-       Images en relief, fond transparent (img/scenes/*.webp). -->
+       Dessins vivants, comme le parcours (img/scenes/calques/). -->
   <section class="section teinte jeux" aria-labelledby="titre-jeux">
     <div class="container">
       <div class="section-tete centre">
@@ -217,17 +237,33 @@
       </div>
       <ul class="jeux-liste">
         <li class="jeu">
-          <img src="img/scenes/jeu-roue.webp" srcset="img/scenes/jeu-roue-480.webp 480w, img/scenes/jeu-roue.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-tourne" src="img/scenes/calques/jeu-roue-1-tourne.webp" srcset="img/scenes/calques/jeu-roue-1-tourne-480.webp 480w, img/scenes/calques/jeu-roue-1-tourne.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:49.92%;--oy:55.83%">
+            <img class="illu-pointe" src="img/scenes/calques/jeu-roue-2-pointe.webp" srcset="img/scenes/calques/jeu-roue-2-pointe-480.webp 480w, img/scenes/calques/jeu-roue-2-pointe.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:50.15%;--oy:10.08%">
+            <img class="illu-flotte-a" src="img/scenes/calques/jeu-roue-3-flotte-a.webp" srcset="img/scenes/calques/jeu-roue-3-flotte-a-480.webp 480w, img/scenes/calques/jeu-roue-3-flotte-a.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/jeu-roue-4-flotte-b.webp" srcset="img/scenes/calques/jeu-roue-4-flotte-b-480.webp 480w, img/scenes/calques/jeu-roue-4-flotte-b.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          </span>
           <h3>La roue</h3>
           <p>Six cases, un tour par carte. Les lots, c’est vous qui les choisissez.</p>
         </li>
         <li class="jeu">
-          <img src="img/scenes/jeu-gratter.webp" srcset="img/scenes/jeu-gratter-480.webp 480w, img/scenes/jeu-gratter.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-penche" src="img/scenes/calques/jeu-gratter-1-penche.webp" srcset="img/scenes/calques/jeu-gratter-1-penche-480.webp 480w, img/scenes/calques/jeu-gratter-1-penche.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:49.29%;--oy:55.45%">
+            <img class="illu-flotte-a" src="img/scenes/calques/jeu-gratter-2-flotte-a.webp" srcset="img/scenes/calques/jeu-gratter-2-flotte-a-480.webp 480w, img/scenes/calques/jeu-gratter-2-flotte-a.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/jeu-gratter-3-flotte-b.webp" srcset="img/scenes/calques/jeu-gratter-3-flotte-b-480.webp 480w, img/scenes/calques/jeu-gratter-3-flotte-b.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          </span>
           <h3>La carte à gratter</h3>
           <p>Il frotte l’écran du doigt, le lot apparaît.</p>
         </li>
         <li class="jeu">
-          <img src="img/scenes/jeu-mystere.webp" srcset="img/scenes/jeu-mystere-480.webp 480w, img/scenes/jeu-mystere.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          <span class="illu">
+            <img class="illu-saute-1" src="img/scenes/calques/jeu-mystere-1-saute-1.webp" srcset="img/scenes/calques/jeu-mystere-1-saute-1-480.webp 480w, img/scenes/calques/jeu-mystere-1-saute-1.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:18.34%;--oy:84.94%">
+            <img class="illu-saute-2" src="img/scenes/calques/jeu-mystere-2-saute-2.webp" srcset="img/scenes/calques/jeu-mystere-2-saute-2-480.webp 480w, img/scenes/calques/jeu-mystere-2-saute-2.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:49.73%;--oy:84.94%">
+            <img class="illu-saute-3" src="img/scenes/calques/jeu-mystere-3-saute-3.webp" srcset="img/scenes/calques/jeu-mystere-3-saute-3-480.webp 480w, img/scenes/calques/jeu-mystere-3-saute-3.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy" style="--ox:81.66%;--oy:84.94%">
+            <img class="illu-plane" src="img/scenes/calques/jeu-mystere-4-plane.webp" srcset="img/scenes/calques/jeu-mystere-4-plane-480.webp 480w, img/scenes/calques/jeu-mystere-4-plane.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+            <img class="illu-flotte-a" src="img/scenes/calques/jeu-mystere-5-flotte-a.webp" srcset="img/scenes/calques/jeu-mystere-5-flotte-a-480.webp 480w, img/scenes/calques/jeu-mystere-5-flotte-a.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+            <img class="illu-flotte-b" src="img/scenes/calques/jeu-mystere-6-flotte-b.webp" srcset="img/scenes/calques/jeu-mystere-6-flotte-b-480.webp 480w, img/scenes/calques/jeu-mystere-6-flotte-b.webp 900w" sizes="(max-width:40rem) calc((100vw - 48px) * .4), (max-width:60rem) calc((100vw - 112px) / 3), (max-width:90rem) calc((100vw - 192px) / 3), 416px" width="900" height="660" alt="" loading="lazy">
+          </span>
           <h3>Le cadeau mystère</h3>
           <p>Une boîte à ouvrir&nbsp;: le lot est tiré au sort parmi les vôtres.</p>
         </li>
@@ -248,7 +284,7 @@
       <div class="pilotez-grille">
         <figure class="pilotez-tel pilotez-tel-a">
           <img src="img/commercant-offre-iphone.webp" width="652" height="1239" loading="lazy"
-               alt="L’espace commerçant sur un iPhone : l’offre du moment, son aperçu sur la carte Wallet et la notification reçue par le client">
+               alt="L’espace commerçant sur un iPhone : le message du moment, la notification reçue par le client et son aperçu sur la carte Wallet">
         </figure>
         <div class="pilotez-texte">
           <ul class="pilotez-liste">
@@ -261,7 +297,7 @@
         </div>
         <figure class="pilotez-tel pilotez-tel-b">
           <img src="img/dashboard-iphone.webp" width="652" height="1239" loading="lazy"
-               alt="Le tableau de bord de l’espace commerçant sur un iPhone : passages, clients venus, scans du QR, cartes ouvertes et la courbe par jour">
+               alt="Les chiffres de l’espace commerçant sur un iPhone : passages, clients venus, scans du QR, cartes ouvertes et les passages par jour">
         </figure>
       </div>
       <p class="legende pilotez-legende">Données de démonstration.</p>
@@ -338,6 +374,7 @@
     <div class="pied-marque">
       <img src="img/logo-perify-blanc.png" alt="Perify" width="359" height="156" loading="lazy">
       <p>La carte de fidélité qui vit dans le téléphone de vos clients.</p>
+      <svg class="pied-tampons" viewBox="0 0 404 44" width="404" height="44" aria-hidden="true" focusable="false"><g><circle class="plein" cx="22" cy="22" r="16"/><path class="coche" d="M15.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="62" cy="22" r="16"/><path class="coche" d="M55.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="102" cy="22" r="16"/><path class="coche" d="M95.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="142" cy="22" r="16"/><path class="coche" d="M135.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="182" cy="22" r="16"/><path class="coche" d="M175.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="222" cy="22" r="16"/><path class="coche" d="M215.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="plein" cx="262" cy="22" r="16"/><path class="coche" d="M255.5 22.5l4.5 4.5 8.5-9.5"/></g><g><circle class="vide" cx="302" cy="22" r="15"/></g><g><circle class="vide" cx="342" cy="22" r="15"/></g><g><path class="cadeau" d="M368 17h28v7h-28zM370 26h24v12h-24z"/><path class="cadeau" d="M382 16c-2.5-7-10.5-6-8.5-1.500 1 2 5 2.200 8.500 1.500zm0 0c2.500-7 10.500-6 8.500-1.500-1 2-5 2.200-8.500 1.500z"/><path class="ruban" d="M380 17h4v21h-4z"/></g></svg>
     </div>
     <nav class="pied-nav" aria-label="Pied de page">
       <ul>

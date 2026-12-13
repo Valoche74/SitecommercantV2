@@ -15,9 +15,6 @@
   height:calc(100% - 2 * var(--space-xl));object-fit:contain}
 /* la main qui tient le téléphone sort du bas de la plaque */
 .etape-visu-bas img{height:calc(100% - var(--space-xl));object-position:50% 100%}
-/* la capture des tampons, plus large que haute : posée au milieu, coins arrondis */
-.etape-visu-large{padding:var(--space-lg)}
-.etape-visu-large img{position:static;width:100%;height:auto;border-radius:16px}
 .etape-qui{display:flex;align-items:center;gap:var(--space-sm);margin-top:var(--space-lg);font-weight:600;color:var(--color-muted)}
 .etape-num{display:inline-grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:2px solid var(--color-ink);border-radius:50%;
   font-family:var(--font-display);font-weight:800;line-height:1;color:var(--color-ink)}

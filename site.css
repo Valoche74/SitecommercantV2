@@ -54,6 +54,8 @@
   --container:1440px;--gutter:64px;--gap-columns:32px;--section-gap-s:96px;--section-gap:128px;
   --z-raised:10;--z-entete:100;
 
+  /* Couleurs : charte.css, chargée en dernier par chaque page, donne à chacun de ces jetons sa valeur de la charte
+     verte. C'est dans charte.css qu'une couleur se change ; les valeurs ci-dessous ne s'affichent plus. */
   --color-paper:#F8F9FE;     /* le fond unique des pages */
   --color-paper-2:#F0F2FC;   /* la bande teintée (une par page au plus) et les cadres des visuels */
   --color-paper-3:#FDFDFF;   /* les cartes posées sur le fond (formulaire, résultats, morceaux de carte) */

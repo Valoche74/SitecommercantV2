@@ -1,0 +1,126 @@
+/* charte.css — la charte verte de Perify : vert sapin #14532D, vert #22C55E, citron #BEF264 (le bouton principal),
+   crème #FEFCE8 (le fond), ardoise #0F172A (le texte).
+   À charger APRÈS toutes les feuilles du site : elle redonne une valeur à chaque jeton de couleur de site.css,
+   remplace les couleurs que le site écrit encore en dur, et pose les formes de la marque (étincelle, tampon).
+   Mise en page, polices et textes : inchangés. Contrastes : 4,5:1 au moins pour un texte, 3:1 pour un contour. */
+:root{
+  --color-paper:#FEFCE8;
+  --color-paper-2:#F3F8CF;
+  --color-paper-3:#FFFEF7;
+  --color-ink:#0F172A;
+  --color-ink-2:#4A525D;
+  --color-muted:#686D74;
+  --color-rule:#DDDDCF;
+  --color-rule-2:#C5C6BD;
+  --color-champ:#8B8F90;
+  --color-accent:#BEF264;
+  --color-accent-hover:#CDF583;
+  --color-accent-ink:#0F172A;
+  --color-orange-texte:#B42318;
+  --color-focus:#15803D;
+  --color-focus-nuit:#BEF264;
+  --color-anneau:#DDF3D2;
+  --color-anneau-2:#E3F6A6;
+  --color-nuit-2:#2C613E;
+  --color-on-nuit:#FEFCE8;
+  --color-on-nuit-2:#C6D3B9;
+  --color-rule-nuit:#416F4B;
+  --color-ombre:rgba(15,23,42,0.22);
+  --color-ombre-2:rgba(15,23,42,0.12);
+  --color-sombre:#14532D;
+  --color-marque:#22C55E;
+  --color-etincelle:#22C55E;
+  --color-erreur-fond:#FEF0EC;
+  --tampon-fond:#BEF264;
+  --tampon-texte:#0F172A;
+  --color-voile:rgba(15,23,42,0.04);
+}
+/* les surfaces sombres (barre du haut, menu, pied) prennent le vert sapin ; le texte reste en ardoise */
+.entete,.pied,.nav-tel-panneau{--color-ink:var(--color-sombre)}
+.etiquette{background:var(--color-sombre)}
+
+/* ── les couleurs que le site écrit en dur ── */
+.champ [aria-invalid="true"]{background:var(--color-erreur-fond) !important}
+.resultat-echec .resultat-icone{background:var(--color-erreur-fond)}
+.bande-arret{box-shadow:0 8px 20px -10px var(--color-ombre)}
+.bande-avec li{box-shadow:0 1px 2px var(--color-ombre-2)}
+.eventail-cartes{scrollbar-color:var(--color-rule-2) transparent}
+.eventail-carte{box-shadow:0 22px 40px -22px var(--color-ombre),0 4px 10px -4px var(--color-ombre-2)}
+.eventail-carte::after{box-shadow:inset 0 0 0 1px var(--color-ombre-2)}
+.eventail-pret .eventail-carte.est-active{box-shadow:0 30px 52px -24px var(--color-ombre),0 6px 14px -6px var(--color-ombre-2)}
+.eventail-pret .eventail-carte:not(.est-active)::after{background:var(--color-ombre-2)}
+.eventail-pret .eventail-carte:not(.est-active):hover::after{background:var(--color-voile)}
+.eventail-point{background:var(--color-rule-2)}
+.eventail-point.est-actif{background:var(--color-ink)}
+
+/* ── l'image de marque : l'étincelle du logo et le tampon ── */
+/* l'étoile de la bande des métiers prend la couleur de la marque (le bouton garde la sienne) */
+.bande-metiers li::after{background:var(--color-etincelle);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+/* le héros : un grand tampon derrière le téléphone, un tampon vide en pointillé et deux étincelles (décor, sans balise) */
+.scene-plateau{isolation:isolate}
+.scene-plateau::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2322C55E' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%2322C55E' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='%23C5C6BD' stroke-width='1.2' stroke-dasharray='5 6' stroke-linecap='round'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Ccircle cx='55' cy='55' r='47' fill='%23E3F6A6'/%3E%3Ccircle cx='50' cy='50' r='47' fill='none' stroke='%230F172A' stroke-width='.7'/%3E%3C/svg%3E");
+  background-position:17% 3%,82% 90%,74% 74%,50% 50%;background-size:auto 5%,auto 3.6%,auto 46%,auto 96%}
+@media (max-width:63.99rem){
+  .scene-plateau::before{background-position:3% 5%,97% 57%,100% 66%,50% 9%;background-size:auto 4.4%,auto 3.2%,40% auto,94% auto}
+}
+/* les numéros du parcours : des tampons */
+.etape h3::before{border-color:var(--color-ink);background:var(--tampon-fond);color:var(--tampon-texte)}
+/* la bande teintée des jeux : deux tampons vides, en pointillé, qui sortent du cadre */
+.section.teinte{position:relative;overflow:hidden;overflow:clip}
+.section.teinte > .container{position:relative;z-index:1}
+.section.teinte::before,.section.teinte::after{content:"";position:absolute;z-index:0;border:2px dashed var(--color-rule-2);border-radius:50%;pointer-events:none}
+.section.teinte::before{width:340px;height:340px;left:-130px;top:-120px}
+.section.teinte::after{width:460px;height:460px;right:-150px;bottom:-190px}
+@media (max-width:40rem){
+  .section.teinte::before{width:150px;height:150px;left:-80px;top:-80px}
+  .section.teinte::after{width:190px;height:190px;right:-100px;bottom:-110px}
+}
+/* le pied : le logo plus grand et la rangée de tampons, signature de la marque (un <svg class="pied-tampons"> décoratif) */
+.pied-marque img{height:52px}
+.pied-tampons{display:block;width:min(100%,404px);height:auto;margin-top:var(--space-lg);overflow:visible}
+.pied-tampons .plein{fill:var(--tampon-fond)}
+.pied-tampons .coche{fill:none;stroke:var(--tampon-texte);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pied-tampons .vide{fill:none;stroke:var(--color-on-nuit-2);stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round}
+.pied-tampons .cadeau{fill:var(--color-accent)}
+.pied-tampons .ruban{fill:var(--color-sombre)}
+.pied-tampons g{transform-box:fill-box;transform-origin:center;animation:tampon-pose 7s ease-in-out infinite}
+.pied-tampons g:nth-child(1){animation-delay:0.00s}.pied-tampons g:nth-child(2){animation-delay:0.13s}.pied-tampons g:nth-child(3){animation-delay:0.26s}.pied-tampons g:nth-child(4){animation-delay:0.39s}.pied-tampons g:nth-child(5){animation-delay:0.52s}.pied-tampons g:nth-child(6){animation-delay:0.65s}.pied-tampons g:nth-child(7){animation-delay:0.78s}.pied-tampons g:nth-child(8){animation-delay:0.91s}.pied-tampons g:nth-child(9){animation-delay:1.04s}.pied-tampons g:nth-child(10){animation-delay:1.17s}
+@keyframes tampon-pose{0%,9%,100%{transform:scale(1)}4.5%{transform:scale(1.2)}}
+@media (max-width:40rem){.pied-marque img{height:44px}}
+@media (prefers-reduced-motion:reduce){.pied-tampons g{animation:none}}
+
+/* forme de la marque « trait » : un contour ardoise et une ombre décalée, comme un tirage en sérigraphie */
+.btn-plein{border-color:var(--color-ink);box-shadow:4px 4px 0 var(--color-ink)}
+.btn-plein:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--color-ink)}
+.btn-contour{border-color:var(--color-accent)}
+.etape h3::before{box-shadow:2px 2px 0 var(--color-ink)}
+.bande-avec li{border:1.5px solid var(--color-ink);box-shadow:3px 3px 0 var(--color-anneau-2)}
+.pilotez-liste li{border-top-color:var(--color-ink)}
+.pilotez-liste li:last-child{border-bottom-color:var(--color-ink)}
+
+/* ── Les captures du produit dans le héros ─────────────────────────────
+   Les quatre morceaux sont de vraies captures de la carte aux couleurs vertes de Perify : les tampons sont sur
+   deux rangs (720 × 309), le gain et l'invitation sont moins hauts. Comme dans accueil.css, tout est proportionnel
+   à --tel : aucun morceau n'en recouvre un autre, ni une étiquette, ni la légende. */
+@media (min-width:64rem){
+  .morceau-tampons{width:calc(var(--tel) * .96);left:calc(50% - var(--tel) * 1.313);top:5%}
+  .morceau-roue{width:calc(var(--tel) * .66);left:calc(50% - var(--tel) * 1.07);top:50%}
+  /* la première étincelle du décor passait sous les tampons : elle descend en bas à gauche, à distance fixe du téléphone */
+  .scene-plateau::before{background-position:calc(50% - var(--tel) * 1.45) 93%,82% 90%,74% 74%,50% 50%}
+}
+/* Tablette et téléphone : le plateau gagne de la hauteur pour loger les deux rangs de tampons sous le téléphone ;
+   la roue et le gain gardent leur place (leurs pourcentages suivent la nouvelle hauteur). */
+@media (max-width:63.99rem){
+  .scene-plateau{aspect-ratio:100 / 150}
+  .morceau-roue{top:54.3%}
+  .morceau-cadeau{top:54.9%}
+  .morceau-tampons{width:72%;left:14%;top:76.7%}
+}
+/* Safari avant 15 (pas d'aspect-ratio) : accueil.css donne sa hauteur au plateau par son ::before. Le décor de la
+   charte, posé sur ce même ::before, s'efface donc dans ces navigateurs pour lui laisser ce rôle (150 % ici). */
+@supports not (aspect-ratio:1){
+  @media (max-width:63.99rem){
+    .scene-plateau::before{position:static;inset:auto;z-index:auto;background:none;display:block;padding-top:150%}
+  }
+}
