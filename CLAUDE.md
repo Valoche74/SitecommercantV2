@@ -63,7 +63,8 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   resserrés (`-0.012em`, compensé entre les mots) : jamais de mots collés.
 - **L'accueil** = la maquette A : héros centré (titre, phrase, bouton, une ligne) → la vraie carte Wallet et quatre
   morceaux de la carte autour (`img/carte-*.webp` : captures de la carte de démonstration aux couleurs vertes de Perify,
-  aucun commerce nommé ; le téléphone `carte-wallet.webp` montre encore la carte du Bap's) sur un décor de la marque
+  aucun commerce nommé ; le téléphone `carte-wallet.webp` montre encore la carte du Bap's, et sa carte Perify, comme
+  celle de `pass-main.webp` (page 2), est d'un vert olive `#49771F` d'avant la charte) sur un décor de la marque
   (grand tampon, tampon vide, deux étincelles) → la bande des métiers → « Ça marche avec » (noms en texte, en
   pastilles qui défilent) → **les présentoirs (éventail) AVANT la vidéo** (demande de Valentin) → vidéo → parcours
   (4 dessins vivants) → jeux (3 dessins vivants) + le bouton « Voir nos outils »
@@ -196,7 +197,10 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   Plus Jakarta Sans v12, latin + latin-ext, licence SIL OFL dans `polices/OFL-*.txt`), déclarées en tête de
   `site.css` ; ne jamais remettre de lien vers fonts.googleapis.com ou fonts.gstatic.com (l'adresse IP du
   visiteur partait chez Google). Cache d'un an « immutable » sur `/polices/` et `/video/` (vercel.json) : un fichier
-  n'est jamais remplacé sous le même nom, une nouvelle version prend un nouveau nom.
+  n'est jamais remplacé sous le même nom, une nouvelle version prend un nouveau nom. Même règle pour l'**image de
+  partage** (`img/og-vert.png`, balise `og:image` des sept pages) : Facebook, WhatsApp et LinkedIn gardent en mémoire
+  l'image d'une adresse ; une nouvelle image prend un nouveau nom, et après la mise en ligne on repasse perify.app dans
+  l'outil de partage de Facebook (« Récupérer à nouveau »).
   **Exception (01/10, demande de Valentin)** : Microsoft Clarity, chargé par `consentement.js` SEULEMENT si
   `CLARITY_ID` est rempli ET après « Accepter » (bandeau CNIL : « Refuser » aussi simple qu'« Accepter », choix
   gardé 6 mois, « Gérer les cookies » ajouté au bout de la liste `.pied-liens` du pied de chaque page). Aucune donnée
@@ -216,8 +220,9 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
 ## Vérifier
 - `node _outils/tests/lancer-tous.mjs --seulement "des pages" > fichier 2>&1` (depuis `EN-COURS`), puis lire le **code
   de sortie** et le fichier — jamais `| tail` (le tube rend toujours 0). Il vérifie la syntaxe des scripts en ligne des
-  pages ET des `.js` du site (`site.js`, `eventail.js`, `bandes.js`, `calcul.js`, `essai.js`, `consentement.js` ;
-  `accueil.js` seulement s'il existe encore), les `.catch` fautifs, et `verif-ressources-externes.mjs` : aucune ressource chargée
+  pages ET des `.js` du site (`site.js`, `eventail.js`, `bandes.js`, `illus.js`, `calcul.js`, `essai.js`,
+  `consentement.js` ; `accueil.js` seulement s'il existe encore ; **tout nouveau `.js` du site s'ajoute à la liste
+  `PAGES` de `lancer-tous.mjs`**, sinon la porte ne le lit pas), les `.catch` fautifs, et `verif-ressources-externes.mjs` : aucune ressource chargée
   depuis un autre site, aucune adresse de Google Fonts, chaque page charge `site.css` (où sont les `@font-face`),
   fichiers et licences présents dans `polices/` (⚠️ tant qu'un fichier de `polices/` n'est pas dans git : Vercel publie
   ce qui est dans git).

@@ -54,8 +54,9 @@
 .eventail-point.est-actif{background:var(--color-ink)}
 
 /* ── l'image de marque : l'étincelle du logo et le tampon ── */
-/* l'étoile de la bande des métiers prend la couleur de la marque (le bouton garde la sienne) */
-.bande-metiers li::after{background:var(--color-etincelle);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+/* l'étoile de la bande des métiers prend la couleur de la marque (le bouton garde la sienne). Sa forme reste celle
+   de bandes.css : la redonner ici écraserait le point rond de la variante .bande-capitales. */
+.bande-metiers li::after{background:var(--color-etincelle)}
 /* le héros : un grand tampon derrière le téléphone, un tampon vide en pointillé et deux étincelles (décor, sans balise) */
 .scene-plateau{isolation:isolate}
 .scene-plateau::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;

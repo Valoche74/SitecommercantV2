@@ -43,7 +43,7 @@
 <meta property="og:description" content="⟨…⟩">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://perify.app/⟨adresse⟩">
-<meta property="og:image" content="https://perify.app/img/og.png">
+<meta property="og:image" content="https://perify.app/img/og-vert.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -320,7 +320,8 @@ pas au contenu de `<main>` des mentions légales (validé le 30/10, cd72817) : s
 | `img/commercant-offre-iphone.webp`, `dashboard-iphone.webp` (652 × 1239) | deux écrans de l'espace commerçant (Perify Pro) en vert, dans le boîtier d'iPhone |
 | `img/roue-iphone.webp` (652 × 1239), `tampons.webp` (800 × 869) | la roue et le bloc « Mes tampons » de la page 2, en vert |
 | `img/scenes/calques/*.webp` (800 × 600 et 900 × 660, + 480 px) | les calques des 4 dessins du parcours et des 3 jeux (remplacent les images en relief du 13/11) |
-| `img/logo-perify-blanc.png`, `favicon.png`, `apple-touch-icon.png`, `og.png` | le logo et les icônes aux couleurs de la charte verte |
+| `img/logo-perify-blanc.png`, `favicon.png`, `apple-touch-icon.png` | le logo et les icônes aux couleurs de la charte verte |
+| `img/og-vert.png` (1200 × 630) | l'image de partage (balise `og:image` des sept pages). Une nouvelle image prend **un nouveau nom** : Facebook, WhatsApp et LinkedIn gardent en mémoire l'image d'une adresse |
 | `video/perify-promo-affiche-9s-16x9.jpg`, `…-9x16.jpg` | les affiches des vidéos (image de la 9e seconde) — **encore aux anciennes couleurs**, comme la vidéo |
 
 Ne sont plus affichés (gardés dans `img/`) : `carte-wallet-2026-10-30.webp`, `carte-main.webp`, `cadeau-gagne.webp`,
