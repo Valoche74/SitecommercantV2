@@ -4,8 +4,8 @@
                      donc la boucle n'a pas de raccord tant qu'une demi-piste est plus large que l'écran
    .bande-liste      une copie : la première est la vraie liste, les suivantes portent aria-hidden="true"
    .bande-inverse    défile de gauche à droite
-   .bande-metiers    les métiers : grands mots, une étoile orange entre deux
-   .bande-capitales  (avec .bande-metiers) une variante : petites capitales espacées, point orange
+   .bande-metiers    les métiers : grands mots, une étoile entre deux (verte : charte.css)
+   .bande-capitales  (avec .bande-metiers) une variante : petites capitales espacées, point rond
    .bande-avec       « Ça marche avec » : les noms en pastilles
    .bande-arret      le bouton qui arrête ou relance les deux bandes au clavier (caché tant qu'il n'a pas le focus)
    Sans script, ça tourne et la souris l'arrête (survol). bandes.js ajoute la pause hors écran (.hors-ecran), la pause
@@ -45,7 +45,7 @@
 /* l'étoile à quatre branches du logo, entre deux métiers */
 .bande-metiers li::after{content:"";flex:none;width:.5em;height:.5em;margin-inline:1.05em;background:var(--color-accent);
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-/* variante (classe bande-capitales en plus de bande-metiers) : petites capitales espacées, point orange */
+/* variante (classe bande-capitales en plus de bande-metiers) : petites capitales espacées, point rond */
 .bande-capitales{padding-block:19px}
 .bande-capitales li{font-family:var(--font-body);font-size:var(--text-sm);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-ink-2)}
 .bande-capitales li::after{width:6px;height:6px;margin:0 26px 0 calc(26px - .16em);border-radius:50%;clip-path:none}

@@ -1,6 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — essai.js, le formulaire de la page 4 « Essai gratuit » (26/09/2026)
-   Cahier : IMAGE/design-kit/REFONTE-4-PAGES.md, § 7 (page) et § 9 (serveur).
+   PERIFY — essai.js, le formulaire de la page 4 « Essai gratuit »
    Chargé en defer APRÈS site.js (window.PerifyMail, window.PerifySite).
    JavaScript simple, sans dépendance.
 
@@ -148,7 +147,7 @@
     if (!REGLES[el.name](valeur(el.name))) montrerErreur(el, '');
   });
 
-  /* ── Le brouillon (31/10/2026) ───────────────────────────
+  /* ── Le brouillon ────────────────────────────────────────
      Sur un iPhone, une saisie a été perdue après un toucher sur « Essai gratuit » en haut de la page
      (page rechargée ou quittée : non reproduit sur ordinateur, où le lien vise #essai-demande sans
      recharger). Ce qui est tapé reste donc dans l'onglet (sessionStorage : effacé à la fermeture de
@@ -318,7 +317,7 @@
   function afficherReussite(){
     oublierBrouillon();               // la demande est partie : plus rien à garder
     montrerResultat(reussite);
-    // 01/10 — mesure d'audience (consentement.js) : un simple nom d'événement, AUCUNE donnée du
+    // mesure d'audience (consentement.js) : un simple nom d'événement, AUCUNE donnée du
     // formulaire ; sans effet si le visiteur n'a pas accepté, ou si Clarity n'est pas configuré.
     try { if (window.PerifyConsentement) window.PerifyConsentement.evenement('demande_essai_envoyee'); } catch (e) {}
   }

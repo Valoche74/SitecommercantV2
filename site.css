@@ -1,9 +1,8 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — site.css, LA feuille commune de perify.app
-   Refonte A du 30/10/2026 (direction choisie par Valentin : « clair, au plus près
-   de TheGiftsClub », maquette validée sur perify.app/maquette-a).
+   PERIFY — site.css, LA feuille commune de perify.app (refonte A : un site clair)
 
-   Toutes les pages chargent cette feuille, puis la leur s'il y en a une :
+   Toutes les pages chargent cette feuille, puis la leur s'il y en a une, puis charte.css
+   en dernier (les couleurs de la charte verte) :
      index.html               accueil.css
      comment-ca-marche.html   comment.css
      ce-que-vous-pilotez.html pilotez.css
@@ -12,12 +11,12 @@
      aide.html, mentions-legales.html : rien d'autre (§ 12 ci-dessous)
    Mode d'emploi et HTML prêt à copier : _GABARIT.md.
 
-   Le langage, en une phrase : une seule feuille claire (#F8F9FE), encadrée par la
-   nuit (#1B1F3B) en haut (la barre) et en bas (le pied) ; l'orange #FF6B2C ne sert
-   qu'au bouton principal, UN par écran, texte nuit (5,7:1). Pas de crème, pas de
-   halo, pas de grain, pas de mot surligné, pas d'étiquette en capitales espacées,
-   pas de mot qui défile, pas de bordure lumineuse. Titres en Plus Jakarta Sans 800,
-   texte en Inter, sans lettres serrées (les mots ne se collent pas).
+   Le langage, en une phrase : un seul fond clair (crème #FEFCE8), encadré par le vert
+   sapin (#14532D) en haut (la barre) et en bas (le pied) ; le citron #BEF264 ne sert
+   qu'au bouton principal, UN par écran, texte ardoise, cerné d'ardoise. Pas de halo,
+   pas de grain, pas de mot surligné, pas d'étiquette en capitales espacées, pas de
+   mot qui défile, pas de bordure lumineuse. Titres en Plus Jakarta Sans 800, texte en
+   Inter, sans lettres serrées (les mots ne se collent pas).
 
    Sommaire : 1 polices · 2 jetons · 3 socle · 4 boutons et liens · 5 en-tête et menu ·
    6 sections et chapeau de page · 7 listes, pastilles, légendes · 8 bloc « Essai » et
@@ -26,7 +25,7 @@
    ───────────────────────────────────────────────────────────── */
 
 /* ── 1. polices ────────────────────────────────────────────
-   Servies par perify.app (audit légal du 07/10/2026, point 10), jamais par Google : mêmes
+   Servies par perify.app, jamais par Google (l'adresse IP du visiteur n'y part pas) : mêmes
    fichiers que Google Fonts (Inter v20, Plus Jakarta Sans v12, polices variables, latin +
    latin-ext), licence SIL OFL dans polices/OFL-*.txt. Le nom de chaque fichier porte sa
    version (cache d'un an « immutable », vercel.json) : une nouvelle version prend un nouveau nom. */
@@ -36,11 +35,11 @@
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700 800;font-display:swap;src:url(polices/plus-jakarta-sans-v12-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 /* ── 2. jetons ─────────────────────────────────────────────
-   Ceux de la maquette A, en hexadécimal (la maquette les écrivait en OKLCH : même rendu,
-   mais un téléphone ancien qui ne connaît pas OKLCH n'afficherait aucune couleur).
-   Contrastes mesurés : texte nuit 2 sur le fond 9,0:1 ; texte gris 5,3:1 (4,97:1 sur la
-   bande teintée) ; nuit sur orange 5,7:1 ; orange texte #C2410C 4,9:1 ; sur la nuit,
-   texte clair 2 9,2:1 et orange clair 6,9:1. */
+   Couleurs en hexadécimal, jamais en OKLCH (un téléphone ancien qui ne connaît pas OKLCH
+   n'afficherait aucune couleur). Contrastes de la charte verte (valeurs de charte.css) :
+   ardoise sur la crème 17,3:1 ; texte secondaire 7,6:1 ; légendes 5,0:1 (4,75:1 sur la
+   bande teintée) ; ardoise sur le citron du bouton 13,7:1 ; erreurs #B42318 6,4:1 ; sur
+   le vert sapin, texte clair 8,8:1, texte clair 2 5,8:1, contour citron 6,97:1. */
 :root{
   --space-3xs:2px;--space-2xs:4px;--space-xs:8px;--space-sm:12px;--space-md:16px;--space-lg:24px;--space-xl:40px;--space-2xl:64px;--space-3xl:96px;
   --text-sm:.875rem;--text-md:1rem;--text-lg:1.125rem;
@@ -59,20 +58,21 @@
   --color-paper:#F8F9FE;     /* le fond unique des pages */
   --color-paper-2:#F0F2FC;   /* la bande teintée (une par page au plus) et les cadres des visuels */
   --color-paper-3:#FDFDFF;   /* les cartes posées sur le fond (formulaire, résultats, morceaux de carte) */
-  --color-ink:#1B1F3B;       /* la nuit : textes, barre du haut, pied */
+  --color-ink:#1B1F3B;       /* le texte (ardoise) ; barre du haut, menu et pied : --color-sombre (charte.css) */
   --color-ink-2:#3F4460;     /* texte courant secondaire */
   --color-muted:#636780;     /* légendes, notes */
   --color-rule:#DFE1E9;      /* filets */
   --color-rule-2:#CED0DD;    /* filets décoratifs (contacts en pilules, flèche « Suite », pastilles d'indication) */
-  --color-champ:#868A9F;     /* contour des champs et des pastilles à choisir : 3,4:1 sur la carte (WCAG 1.4.11 : 3:1) */
-  --color-accent:#FF6B2C;    /* réservé au bouton principal */
+  --color-champ:#868A9F;     /* contour des champs et des pastilles à choisir : 3:1 au moins sur la carte (WCAG 1.4.11) */
+  --color-accent:#FF6B2C;    /* réservé au bouton principal (citron) */
   --color-accent-hover:#FF8A4C;
-  --color-accent-ink:#1B1F3B;/* texte nuit sur orange, 5,7:1 */
-  --color-orange-texte:#C2410C; /* erreurs, focus : 4,9:1 sur le fond */
-  --color-focus:#C2410C;
-  --color-focus-nuit:#FF8A4C;
-  --color-anneau:#E6E9F6;    /* liseré lavande des morceaux de carte */
-  --color-anneau-2:#FEE8DB;  /* liseré pêche (morceaux, anneau du bouton principal) */
+  --color-accent-ink:#1B1F3B;/* le texte du bouton principal (ardoise) */
+  --color-orange-texte:#C2410C; /* erreurs (nom d'avant la charte verte, valeur rouge) */
+  --color-focus:#C2410C;     /* anneau de focus sur le clair */
+  --color-focus-nuit:#FF8A4C;/* anneau de focus sur le sombre (citron) */
+  --color-anneau:#E6E9F6;    /* liseré des morceaux de carte, rond de la liste cochée, anneau d'un champ au focus */
+  --color-anneau-2:#FEE8DB;  /* second liseré (roue et gain du héros), sélection de texte, ombre des pastilles « Ça marche avec » */
+  /* les jetons « nuit » : ceux des surfaces sombres (barre, menu, pied), vert sapin dans charte.css */
   --color-nuit-2:#282C4B;
   --color-on-nuit:#F3F5FB;
   --color-on-nuit-2:#BFC3D5;
@@ -89,7 +89,7 @@
 
 /* ── 3. socle ──────────────────────────────────────────────
    overflow-x:clip (et non hidden) sur html ET body : Safari iPhone ne tient pas compte de
-   body seul et rétrécit toute la page s'il y a un débord (JOURNAL-BUGS, 29/10).
+   body seul et rétrécit toute la page s'il y a un débord.
    « hidden » est écrit juste avant : un navigateur qui ignore « clip » (Safari avant la
    version 16) garde ce filet ; les autres prennent « clip » (la seconde déclaration). */
 *,*::before,*::after{box-sizing:border-box}
@@ -118,9 +118,10 @@ strong{font-weight:700}
 .compte-vu{display:inline-block;white-space:nowrap}
 
 /* ── 4. boutons et liens ───────────────────────────────────
-   .btn-plein   le bouton principal, orange, texte nuit : UN SEUL à l'écran
-   .btn-contour sur la nuit (barre du haut) : contour orange, texte clair
-   .btn-second  sur le fond clair : contour nuit, texte nuit (Retour, calculateur…)
+   .btn-plein   le bouton principal, citron, texte ardoise, cerné d'ardoise avec une ombre
+                décalée (charte.css) : UN SEUL à l'écran
+   .btn-contour sur le vert sapin (barre du haut) : contour citron, texte clair
+   .btn-second  sur le fond clair : contour ardoise, texte ardoise (Retour, calculateur…)
    .lien        un lien souligné dans le texte */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-xs);min-height:52px;padding:0 var(--space-lg);margin:0;
   border:2px solid transparent;border-radius:var(--radius-control);background:none;font-family:var(--font-body);font-size:var(--text-lg);
@@ -145,9 +146,9 @@ strong{font-weight:700}
 .lien-fleche svg{flex:none}
 
 /* ── 5. en-tête et menu ────────────────────────────────────
-   La barre nuit, identique sur toutes les pages (HTML : _GABARIT.md § 2). Ordinateur : les
+   La barre vert sapin, identique sur toutes les pages (HTML : _GABARIT.md § 2). Ordinateur : les
    trois liens et « Essai gratuit 14 jours » en contour. Sous 60rem : le logo, « Essai gratuit »
-   (toujours visible, 27/09) et « Menu », un <details> qui s'ouvre SANS script ; site.js le
+   (toujours visible) et « Menu », un <details> qui s'ouvre SANS script ; site.js le
    referme avec Échap, un clic dehors ou un lien. */
 .entete{position:relative;z-index:var(--z-entete);background:var(--color-ink);color:var(--color-on-nuit)}
 .entete :focus-visible,.pied :focus-visible{outline-color:var(--color-focus-nuit)}
@@ -205,7 +206,7 @@ strong{font-weight:700}
 .cadre-visuel img{filter:drop-shadow(0 24px 30px var(--color-ombre-2))}
 
 /* ── 7. listes, pastilles, légendes ────────────────────────
-   .liste       une liste cochée (la coche est dessinée par la feuille, en nuit)
+   .liste       une liste cochée (la coche est dessinée par la feuille, en ardoise)
    .pastille    une courte indication en casse normale (« Nouveau », « Sur iPhone »…)
    .legende     « Données de démonstration. » sous une capture chiffrée */
 .liste{display:grid;gap:var(--space-sm);margin-top:var(--space-lg)}
@@ -217,7 +218,7 @@ strong{font-weight:700}
 .legende{margin-top:var(--space-md);font-size:var(--text-sm);color:var(--color-muted)}
 
 /* ── 8. le bloc « Essai » de fin de page, et « Suite » ─────
-   Une plaque teintée au milieu de la page, le seul bouton orange de l'écran.
+   Une plaque teintée au milieu de la page, le seul bouton plein (citron) de l'écran.
    « Suite » : la ligne qui mène à la page suivante, au-dessus du pied. */
 .essai-final{padding-block:var(--section-gap-s)}
 .essai-final-cadre{display:grid;justify-items:center;gap:var(--space-md);padding:var(--space-2xl) var(--space-xl);border-radius:var(--radius-card);
@@ -266,7 +267,7 @@ strong{font-weight:700}
 .champ-aide{margin:0;font-size:var(--text-sm);line-height:1.45;color:var(--color-muted)}
 .champ-erreur{margin:0;font-size:var(--text-sm);line-height:1.45;font-weight:600;color:var(--color-orange-texte)}
 .champ-erreur[hidden]{display:none}
-/* pastilles radio (métier, créneau) : cibles de 48 px, l'état coché en nuit */
+/* pastilles radio (métier, créneau) : cibles de 48 px, l'état coché en ardoise */
 .pastilles{display:flex;flex-wrap:wrap;gap:10px}
 .pastilles label{position:relative;display:inline-flex}
 .pastilles input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
@@ -285,7 +286,7 @@ strong{font-weight:700}
 .direct svg{flex:none}
 
 /* ── 11. pied ──────────────────────────────────────────────
-   La nuit qui ferme la page. « Gérer les cookies » est ajouté par consentement.js au bout
+   Le vert sapin qui ferme la page. « Gérer les cookies » est ajouté par consentement.js au bout
    de la liste .pied-liens (un <li> de plus). */
 .pied{padding-block:var(--space-3xl) var(--space-xl);background:var(--color-ink);color:var(--color-on-nuit)}
 .pied-grille{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--gap-columns)}

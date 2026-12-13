@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — essai.css, la page « Essai gratuit » (refonte A, 30/10/2026)
+   PERIFY — essai.css, la page « Essai gratuit » (refonte A)
    Chargée après site.css (jetons, champs, pastilles, contacts, liste cochée, questions).
    Ici : les deux colonnes de l'essai (ce qu'il comprend à gauche, le formulaire à droite
    sur sa carte blanche ; une colonne sur téléphone), l'indicateur d'étapes, les écrans de
@@ -46,7 +46,7 @@
 @keyframes etape-entre{from{opacity:0;transform:translateX(14px)}}
 .etape-form.entre{animation:etape-entre .38s var(--ease-out)}
 
-/* « Étape 1 sur 3 » et la barre en trois segments (nuit = fait) */
+/* « Étape 1 sur 3 » et la barre en trois segments (ardoise = fait) */
 .progression{display:grid;gap:10px}
 .progression-libelle{margin:0;font-size:var(--text-sm);font-weight:600;line-height:1.3;color:var(--color-muted)}
 .progression-barre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}

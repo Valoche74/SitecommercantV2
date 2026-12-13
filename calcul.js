@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — calcul.js, « Faites le calcul » (page 2, 26/09/2026)
+   PERIFY — calcul.js, « Faites le calcul »
    Chargé en defer APRÈS site.js : il se sert de window.PerifyCompteur
    (le compteur qui roule) quand il est là, et s'en passe sinon.
 

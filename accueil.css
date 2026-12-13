@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — accueil.css, la page d'accueil (refonte A, 30/10/2026)
+   PERIFY — accueil.css, la page d'accueil (refonte A)
    Chargée après site.css (jetons, en-tête, boutons, sections, questions, pied), avant bandes.css (les bandes) et
-   eventail.css (les présentoirs). Reprend la maquette A validée par Valentin, avec deux
+   eventail.css (les présentoirs). Reprend la maquette A, avec deux
    corrections :
    1. ordinateur : le premier écran montre le titre, la phrase, le bouton ET tout le visuel (le
       téléphone, QR compris, et ses quatre morceaux), y compris dans une fenêtre réelle de 650 à
@@ -30,8 +30,8 @@
    TOUT est proportionnel à --tel : la taille des morceaux et leur place (calc(50% ± k × --tel)),
    avec les rapports de la maquette validée (téléphone de 272 px : tampons 330 px posés 290 px à
    gauche, roue 160 px, cadeau 220 px, avis 320 px). Quand le téléphone rapetisse, la composition
-   rapetisse avec lui, sans changer de dessin. Les hauteurs sont en % du téléphone. Les légendes en
-   nuit (taille de texte fixe) sont placées depuis les bords du TÉLÉPHONE : jamais dessus.
+   rapetisse avec lui, sans changer de dessin. Les hauteurs sont en % du téléphone. Les légendes sur
+   fond vert sapin (taille de texte fixe) sont placées depuis les bords du TÉLÉPHONE : jamais dessus.
    La largeur du téléphone suit la HAUTEUR de la fenêtre (il est 1,89 fois plus haut que large) :
    - fenêtre de 950 px de haut ou plus : héros normal, --tel = (100vh − 440 px) × 0,53 ;
    - fenêtre moins haute (la plupart des ordinateurs : un écran « 1440 × 900 » laisse ~790 px au
@@ -70,7 +70,7 @@
 .morceau-roue{width:calc(var(--tel) * .588);left:calc(50% - var(--tel) * 1.022);top:46%;border-radius:50%;border-color:var(--color-anneau-2)}
 .morceau-roue img{border-radius:50%}
 .morceau-avis{width:calc(var(--tel) * 1.176);left:calc(50% + var(--tel) * .441);top:42%}
-/* les courtes légendes en nuit, accrochées à leur morceau mais placées hors du téléphone :
+/* les courtes légendes sur fond vert sapin (charte.css), accrochées à leur morceau mais placées hors du téléphone :
    tampons, son bord droit 18 px avant le bord gauche du téléphone (le morceau déborde de 0,147 × --tel
    sur le téléphone) ; avis, son bord gauche 0,25 × --tel après l'endroit où le morceau quitte le
    téléphone ; roue, à gauche de la roue. */
@@ -116,7 +116,7 @@
 .jeu img{width:100%;aspect-ratio:300 / 220}
 .jeu h3{margin-top:var(--space-lg)}
 .jeu p{margin-top:var(--space-xs);margin-inline:auto;max-width:32ch;color:var(--color-ink-2)}
-/* sous les jeux : un seul bouton vers « Ce que vous pilotez » (le calculateur n’est plus mis en avant, 30/10) */
+/* sous les jeux : un seul bouton vers « Ce que vous pilotez » (le calculateur n’est plus mis en avant) */
 .vers-outils{display:flex;justify-content:center;margin-top:var(--space-2xl)}
 
 /* ── 8. ce que vous pilotez ──────────────────────────────── */
@@ -145,8 +145,8 @@
 /* tablette et téléphone (moins de 64rem) : le téléphone au centre, ses deux cartes entièrement
    visibles ; la roue (à gauche) et le cadeau (à droite) posés au pied, sur la zone du QR ; la barre
    de tampons dessous. Le plateau a sa propre hauteur (aspect-ratio) : les positions sont en % de
-   cette hauteur. Les légendes en nuit et l'invitation à l'avis (déjà dans le titre) sont retirées.
-   Relecture du 30/10 : à 768-1023 px, l'ancienne disposition « morceaux sur les côtés » posait les
+   cette hauteur. Les légendes et l'invitation à l'avis (déjà dans le titre) sont retirées.
+   À 768-1023 px, l'ancienne disposition « morceaux sur les côtés » posait les
    légendes sur les cartes (« ucun pour l'instant ») ; la disposition téléphone vaut donc jusqu'à 64rem. */
 @media (max-width:63.99rem){
   .scene{margin-top:var(--space-lg);padding-inline:var(--gutter)}

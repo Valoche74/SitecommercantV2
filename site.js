@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — site.js, le script commun de toutes les pages (refonte A, 30/10/2026)
+   PERIFY — site.js, le script commun de toutes les pages (refonte A)
    Chargé en defer sur chaque page (<script src="site.js" defer>).
    JavaScript simple, sans dépendance, sans rien d'externe.
 
@@ -10,9 +10,9 @@
    3. Compteur ([data-compte]) : window.PerifyCompteur, pour calcul.js
    4. Adresse e-mail assemblée (#lienMail, [data-mail]) + window.PerifyMail
 
-   Refonte A (30/10/2026) : plus d'apparitions au défilement, de marqueur, de mot qui
+   Refonte A : plus d'apparitions au défilement, de marqueur, de mot qui
    défile, de bordure lumineuse ni de bande qui tourne ; le bouton d'essai de la barre
-   est écrit dans le HTML (en contour : il ne fait jamais un second bouton orange plein).
+   est écrit dans le HTML (en contour : il ne fait jamais un second bouton plein).
 
    Règle d'or : rien ne dépend de ce fichier pour être visible. Chaque partie est isolée
    (try/catch) : une erreur dans l'une ne casse pas les autres. Mode d'emploi : _GABARIT.md.
@@ -86,7 +86,7 @@
      L'élément ne contient QUE le texte du nombre (aucune balise dedans) : site.js
      le remplace par <span class="lecteur">valeur finale</span> (lue par les lecteurs
      d'écran, toujours juste) + <span class="compte-vu" aria-hidden="true">qui roule</span>.
-     Rien ne roule tout seul (refonte A, 30/10/2026) : la page affiche la valeur écrite
+     Rien ne roule tout seul (refonte A) : la page affiche la valeur écrite
      dans le HTML ; seul calcul.js fait rouler ses résultats quand on tape (0,6 s).
 
      API pour les autres scripts (calcul.js…) :

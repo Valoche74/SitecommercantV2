@@ -1,7 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — eventail.js, l'ÉVENTAIL DES PRÉSENTOIRS (effet 6, 26/09/2026)
-   Cahier IMAGE/design-kit/REFONTE-4-PAGES.md, § 3 (effet 6).
-   Modèle de Valentin : « card fan carousel » — refait à la main : aucun
+   PERIFY — eventail.js, l'ÉVENTAIL DES PRÉSENTOIRS
+   Modèle : un « card fan carousel », refait à la main : aucun
    GSAP, aucun React, rien d'externe. Chargé en defer, après site.js.
 
    Ce que fait ce fichier, pour chaque [data-eventail] (balisage : eventail.css) :
@@ -18,7 +17,7 @@
    - téléphone : glisser du doigt (pointer events, seuil 40 px) ;
    - lecteur d'écran : « Présentoir 2 sur 4 » dans .eventail-etat (aria-live),
      écrit à chaque changement (pas au chargement : rien ne parle tout seul) ;
-   - coup de pouce (27/09) : une seule fois, juste après l'entrée, l'éventail avance
+   - coup de pouce : une seule fois, juste après l'entrée, l'éventail avance
      d'une carte puis revient (~1,5 s en tout), pour montrer qu'on peut le faire
      glisser. Rien si le visiteur a déjà touché l'éventail (doigt, souris, clavier,
      boutons) ou s'il a la souris dessus, rien s'il n'est plus à l'écran, jamais en

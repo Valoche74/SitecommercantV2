@@ -1,13 +1,13 @@
 /* ─────────────────────────────────────────────────────────────
    PERIFY — consentement.js : bandeau de consentement + mesure d'audience
-   Microsoft Clarity (01/10/2026). Chargé en defer sur TOUTES les pages,
+   Microsoft Clarity. Chargé en defer sur TOUTES les pages,
    juste après site.js : <script src="consentement.js" defer></script>
 
    TANT QUE CLARITY_ID EST VIDE : ce fichier ne fait RIEN — aucun bandeau,
    aucun lien « Gérer les cookies », aucune requête vers clarity.ms, rien
    d'écrit dans le navigateur.
 
-   Quand Valentin y colle l'identifiant de son projet Clarity :
+   Quand l'identifiant du projet Clarity y est collé :
    - un bandeau sobre en bas d'écran : « Refuser » et « Accepter », même taille,
      même style (CNIL : refuser aussi simple qu'accepter), et « En savoir plus »
      vers /mentions-legales#cookies ;
@@ -37,13 +37,13 @@
 (function(){
   'use strict';
 
-  /* ── À REMPLIR PAR VALENTIN ──────────────────────────────
+  /* ── À REMPLIR ───────────────────────────────────────────
      L'identifiant du projet Clarity. D'après la documentation de Microsoft, il se lit
      dans l'adresse du projet ouvert sur clarity.microsoft.com :
      https://clarity.microsoft.com/projects/view/<identifiant>/ — c'est aussi ce qui
      suit « clarity.ms/tag/ » dans le code de suivi proposé par Clarity.
      Forme attendue : lettres et chiffres seulement (sinon, rien ne se charge). */
-  var CLARITY_ID = 'yr0fanyf0l';   // 01/10 — projet Clarity « perify.app » de Valentin (identifiant public, pas un secret)
+  var CLARITY_ID = 'yr0fanyf0l';   // projet Clarity « perify.app » (identifiant public, pas un secret)
 
   var CLE = 'perify-consentement';            // localStorage : {"choix":"accepte"|"refuse","date":"…","v":1}
   var VERSION = 1;                            // à augmenter si l'usage change : le choix est redemandé
@@ -73,7 +73,7 @@
     if (!c || (c.choix !== 'accepte' && c.choix !== 'refuse') || c.v !== VERSION) { oublierChoix(); return null; }
     var d = new Date(c.date);
     if (isNaN(d.getTime())) { oublierChoix(); return null; }
-    // Relecture du 01/10 : une date dans le futur (horloge du téléphone mal réglée au moment du choix,
+    // Une date dans le futur (horloge du téléphone mal réglée au moment du choix,
     // ou valeur retouchée) ferait durer le choix bien plus de 6 mois. Plus d'un jour d'avance : on redemande.
     if (d.getTime() > Date.now() + 864e5) { oublierChoix(); return null; }
     var fin = new Date(d.getTime());
@@ -122,8 +122,7 @@
     } catch (e) {}
   }
 
-  /* ── Le bandeau ──────────────────────────────────────────
-     TEXTES À FAIRE VALIDER PAR VALENTIN (01/10). */
+  /* ── Le bandeau ────────────────────────────────────────── */
   var TEXTES = {
     titre: 'Mesure d’audience',
     corps: 'Avec votre accord, j’utilise Microsoft Clarity pour voir comment le site est parcouru (clics, défilement, enregistrement de la visite) et l’améliorer. Ce que vous tapez dans le formulaire reste masqué. Vous pouvez changer d’avis à tout moment avec « Gérer les cookies », en bas de page.',
@@ -255,7 +254,7 @@
   }
 
   /* ── Le lien « Gérer les cookies », au bout du pied de page ──
-     30/10/2026 (refonte A) : le pied range ses liens dans des listes ; .pied-liens est la
+     Le pied range ses liens dans des listes ; .pied-liens est la
      liste « Aide, Mentions légales, Données personnelles » : le lien y prend un <li> de plus.
      Une ancienne page dont .pied-liens n'est pas une liste garde le point « · » d'avant. */
   function poserLienPied(){

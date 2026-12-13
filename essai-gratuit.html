@@ -17,7 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Refonte A (30/10/2026) : site.css est la feuille commune (polices servies par perify.app, déclarées en tête) -->
+<!-- site.css est la feuille commune (polices servies par perify.app, déclarées en tête) -->
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="essai.css">
 <script src="site.js" defer></script>
@@ -65,7 +65,7 @@
     </div>
   </section>
 
-  <!-- Refonte A (30/10/2026) : tout sur le fond clair ; « Qui est derrière » est la bande teintée de la page. -->
+  <!-- Tout sur le fond clair ; « Qui est derrière » est la bande teintée de la page. -->
   <section class="essai">
     <div class="container essai-grille">
 
@@ -90,7 +90,7 @@
            Sans JavaScript : les trois étapes s'affichent l'une sous l'autre, les boutons
            « Continuer / Retour » et l'indicateur restent cachés, et à la place du bouton
            d'envoi une phrase dit d'appeler (voir essai.css, .envoi-sans-js).
-           01/10 — data-clarity-mask : si le visiteur accepte la mesure d'audience (consentement.js),
+           data-clarity-mask : si le visiteur accepte la mesure d'audience (consentement.js),
            Microsoft Clarity masque TOUT ce bloc (textes et liens compris : le lien e-mail de l'écran
            d'échec contient la demande). Les champs sont déjà masqués par Clarity dans tous ses modes. -->
       <div class="essai-demande" id="essai-demande" data-clarity-mask="true">
@@ -104,7 +104,7 @@
           <!-- Étape 1 -->
           <div class="etape-form" role="group" aria-labelledby="titre-etape-1">
             <h2 class="etape-titre" id="titre-etape-1" tabindex="-1">Votre commerce</h2>
-            <!-- 28/09 : « Nom du commerce » et « Ville » se suivent (ordinateur : côte à côte, essai.css) —
+            <!-- « Nom du commerce » et « Ville » se suivent (ordinateur : côte à côte, essai.css) —
                  « Continuer » remonte dans le premier écran. L'ordre du clavier suit l'ordre à l'écran. -->
             <div class="champs-duo">
               <div class="champ">

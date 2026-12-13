@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   PERIFY — calculateur.css, la page « Faites le calcul » (refonte A, 30/10/2026)
+   PERIFY — calculateur.css, la page « Faites le calcul » (refonte A)
    Chargée après site.css (jetons, chapeau de page, champs, bloc « Essai », « Suite », pied).
    Le calcul lui-même : calcul.js (inchangé ; il lit les identifiants calcul-*, res-*,
    calcul-conclusion*, et fait rouler les résultats avec window.PerifyCompteur de site.js).

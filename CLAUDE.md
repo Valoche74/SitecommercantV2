@@ -18,7 +18,8 @@ HTML / CSS / JS simple, sans framework ni build. Hébergé sur Vercel (`cleanUrl
 `.html`), déploiement à chaque push sur `main`. Le propriétaire, Valentin CARRILLO (deux r), n'est pas
 développeur : écris-lui en français simple. Les `.md` ne sont pas publiés (`.vercelignore`), mais le dépôt
 GitHub est **public** : rien d'interne dans les commentaires HTML, CSS ou JS (ni prénom, ni nom d'outil ou de
-session, ni date de décision) ; d'anciens fichiers en ont encore, ne pas en ajouter.
+session, ni date de décision, ni chemin d'un fichier de travail). Les anciens ont été retirés avec la charte verte ;
+seules restent deux dates de vérification de sources (études de la page 2, documentation de Clarity).
 
 ## Refonte A (30/10/2026, direction choisie par Valentin : « clair, au plus près de TheGiftsClub »)
 Validée sur la maquette `/maquette-a` (retirée depuis : l'accueil l'a remplacée ; étude, comparatif et prototype :
@@ -204,7 +205,8 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   **Exception (01/10, demande de Valentin)** : Microsoft Clarity, chargé par `consentement.js` SEULEMENT si
   `CLARITY_ID` est rempli ET après « Accepter » (bandeau CNIL : « Refuser » aussi simple qu'« Accepter », choix
   gardé 6 mois, « Gérer les cookies » ajouté au bout de la liste `.pied-liens` du pied de chaque page). Aucune donnée
-  du formulaire n'y va. Les effets des composants modèles (`IMAGE/ressources/composants-tsx/`) sont refaits à la main.
+  du formulaire n'y va. Les textes du bandeau (`TEXTES` dans `consentement.js`) étaient notés « à faire valider par
+  Valentin » le 01/10 : la note a quitté le fichier public, le point reste à lui faire confirmer. Les effets des composants modèles (`IMAGE/ressources/composants-tsx/`) sont refaits à la main.
 - Lisibilité : contraste ≥ 4,5:1, 16 px minimum sur téléphone (champs 16 px ; seule exception, les petits renvois
   numérotés vers les sources, 12 px avec une cible de 48 px), cibles ≥ 48 px, `:focus-visible`, un seul `<h1>` par
   page, aucun défilement horizontal à 320, 375, 768, 1024 et 1440 px, `prefers-reduced-motion` respecté (aucune
