@@ -42,9 +42,12 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   copies qui glisse d'une demi-piste ; la première copie est la vraie liste, `role="list"`, les autres `aria-hidden`).
   Tout ce qui bouge doit pouvoir s'arrêter (WCAG 2.2.2), sans bouton pause visible à la souris (arbitrage du 01/10) :
   le CSS arrête une bande au survol ; `bandes.js` ajoute la pause hors écran, la pause au toucher ou au clic (un second
-  geste relance) et, pour le clavier, le bouton « Arrêter le défilement » / « Relancer le défilement » (`.bande-arret`,
-  juste avant la bande des métiers) : invisible tant qu'il n'a pas le focus, comme un lien d'évitement, il arrête ou
-  relance les deux bandes (caché par `hidden` si le script ne tourne pas). Rien dans les bandes ne prend le focus.
+  geste relance) et, pour le clavier, le bouton « Arrêter les animations » / « Relancer les animations » (`.bande-arret`,
+  `[data-animations-arret]`, juste avant la bande des métiers ; texte accepté par Valentin, 22/12) : invisible tant qu'il
+  n'a pas le focus, comme un lien d'évitement, il arrête ou relance **tout ce qui bouge en boucle sur l'accueil** — les
+  deux bandes, les sept dessins vivants et la rangée de tampons du pied — en leur posant `.en-pause` ; son texte dit ce
+  qu'il va faire (pas d'`aria-pressed`) et le focus reste dessus (caché par `hidden` si le script ne tourne pas). Rien
+  dans les bandes ne prend le focus.
   Mouvement réduit : rien ne défile, une seule copie à la ligne, sans étoile, pas de bouton d'arrêt. `.bande` garde
   `overflow:hidden` + `max-width:100%` et n'est jamais posée dans une grille. Style de la bande des métiers : grands mots
   et l'étincelle verte du logo (`#22C55E`) entre deux métiers ; la classe `bande-capitales` en plus donne la variante
@@ -94,9 +97,12 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   version 480 px pour le `srcset`) dans un `<span class="illu">`. `illus.css` fait bouger certains calques (la roue
   tourne deux tours toutes les 8 s, les boîtes sautent, les confettis flottent…) en partant du dessin au repos et en y
   revenant ; `illus.js` met en pause les dessins hors de l'écran. Sans script : tous les calques sont posés d'emblée
-  (rien d'invisible), ils bougent en continu. Mouvement réduit : le dessin au repos, rien ne bouge. **Pas d'arrêt à la
-  souris, au doigt ni au clavier** pour l'instant (les bandes en ont un) : point ouvert au regard de WCAG 2.2.2, comme
-  la rangée de tampons du pied qui « pulse » toutes les 7 s. Ce sont des illustrations, pas des captures du produit :
+  (rien d'invisible), ils bougent en continu. Mouvement réduit : le dessin au repos, rien ne bouge. **Arrêt** (WCAG
+  2.2.2, 22/12) : le bouton « Arrêter les animations » des bandes les arrête et les relance (`.illu.en-pause`, au
+  clavier ; rien à la souris ni au doigt sur le dessin lui-même, comme le veut l'arbitrage du 01/10 « pas de bouton pause
+  visible »). La **rangée de tampons du pied** ne pulse plus en boucle : chaque tampon grossit à peine, une seule fois,
+  quand la rangée arrive à l'écran (`site.js` lui ajoute `.pose`) ; sans script elle reste immobile, et le bouton
+  d'arrêt la retient aussi. Ce sont des illustrations, pas des captures du produit :
   aucun texte, aucun visage, aucun QR lisible (vérifié par décodage). Pour en changer un : nouveau dessin côté Design,
   jamais de retouche dans le dépôt. Les composites `img/scenes/*.webp` (un dessin entier, d'avant les calques) et le
   dessin `carte-tampons` (`img/scenes/carte-tampons*.webp`, `calques/carte-tampons-*`) sont dans le dépôt mais **appelés
@@ -120,7 +126,8 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
   `consentement.js` lit les mêmes jetons (chacun avec sa valeur de secours).
 - **`site.js`** : le menu téléphone (un `<details>` qui s'ouvre sans script ; le script le referme avec Échap, un clic
   dehors, un lien), `window.PerifySite.mouvementReduit`, `window.PerifyCompteur` (pour `calcul.js`), l'e-mail assemblé
-  (`#lienMail`, `[data-mail]`, `window.PerifyMail`). `accueil.js` et `parcours.css` n'existent plus.
+  (`#lienMail`, `[data-mail]`, `window.PerifyMail`), et la rangée de tampons du pied qui se pose une fois à l'écran
+  (`.pose`, rien en mouvement réduit). `accueil.js` et `parcours.css` n'existent plus.
 - L'en-tête et le pied sont **identiques sur les sept pages** (seul `aria-current` change) : une retouche se reporte
   partout. HTML prêt à copier et mode d'emploi : **`_GABARIT.md`**.
 

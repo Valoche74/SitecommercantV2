@@ -7,7 +7,8 @@
    .bande-metiers    les métiers : grands mots, une étoile entre deux (verte : charte.css)
    .bande-capitales  (avec .bande-metiers) une variante : petites capitales espacées, point rond
    .bande-avec       « Ça marche avec » : les noms en pastilles
-   .bande-arret      le bouton qui arrête ou relance les deux bandes au clavier (caché tant qu'il n'a pas le focus)
+   .bande-arret      le bouton qui arrête ou relance au clavier ce qui bouge sur la page : les deux bandes, et aussi les
+                     dessins vivants et la rangée de tampons du pied (caché tant qu'il n'a pas le focus)
    Sans script, ça tourne et la souris l'arrête (survol). bandes.js ajoute la pause hors écran (.hors-ecran), la pause
    au toucher ou au clic (.en-pause) et montre le bouton d'arrêt.
    Mouvement réduit : rien ne défile ; une seule copie, à la ligne, centrée, sans étoile ; pas de bouton d'arrêt.

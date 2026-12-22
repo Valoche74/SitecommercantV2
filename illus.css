@@ -10,13 +10,14 @@
 
    Tous les calques sont posés d'emblée, à leur place : rien ne dépend d'une animation ni d'un script
    pour être visible. Chaque mouvement part du dessin au repos et y revient. illus.js met en pause les
-   dessins qui ne sont pas à l'écran (classe hors-ecran) ; sans lui, ils bougent en continu.
+   dessins qui ne sont pas à l'écran (classe hors-ecran) ; sans lui, ils bougent en continu. Le bouton
+   « Arrêter les animations » (bandes.js) les arrête et les relance (classe en-pause).
    Mouvement réduit : aucun mouvement, le dessin au repos.
    ───────────────────────────────────────────────────────────── */
 .illu{position:relative;display:block;width:100%;aspect-ratio:4 / 3}
 .illu > img{position:absolute;inset:0;width:100%;height:100%;max-width:none;transform-origin:var(--ox,50%) var(--oy,50%);
   animation-duration:8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
-.illu.hors-ecran > img{animation-play-state:paused}
+.illu.hors-ecran > img,.illu.en-pause > img{animation-play-state:paused}
 .jeu .illu{aspect-ratio:300 / 220}
 /* repli pour un navigateur sans aspect-ratio (Safari avant 15) */
 @supports not (aspect-ratio:1){

@@ -9,6 +9,7 @@
       ou en passant en grand écran
    3. Compteur ([data-compte]) : window.PerifyCompteur, pour calcul.js
    4. Adresse e-mail assemblée (#lienMail, [data-mail]) + window.PerifyMail
+   5. Rangée de tampons du pied : elle se pose une seule fois, quand elle arrive à l'écran
 
    Refonte A : plus d'apparitions au défilement, de marqueur, de mot qui
    défile, de bordure lumineuse ni de bande qui tourne ; le bouton d'essai de la barre
@@ -235,6 +236,24 @@
       a.setAttribute('href', PerifyMail.lien(sujet));
       if (a.hasAttribute('data-mail-texte')) a.textContent = PerifyMail.adresse();
     });
+  });
+
+  /* ── 5. Rangée de tampons du pied (<svg class="pied-tampons">, charte.css) ──
+     Chaque tampon grossit à peine, l'un après l'autre, une seule fois : quand la moitié de la rangée est à l'écran,
+     elle reçoit .pose (et n'est plus surveillée). Rien en mouvement réduit ; sans script ou sans IntersectionObserver,
+     elle reste immobile, entièrement visible. */
+  isoler('tampons du pied', function(){
+    if (mouvementReduit || !('IntersectionObserver' in window)) return;
+    var rangees = tous('.pied-tampons');
+    if (!rangees.length) return;
+    var veille = new IntersectionObserver(function(entrees){
+      entrees.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('pose');
+        veille.unobserve(e.target);
+      });
+    }, { threshold: 0.5 });
+    rangees.forEach(function(r){ veille.observe(r); });
   });
 
 })();

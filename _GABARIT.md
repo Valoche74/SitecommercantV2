@@ -217,8 +217,9 @@ re-corrigé le 30/10). Les deux boutons gardent `aria-current="page"`.
 - Le pied est vert sapin. **La rangée de tampons** (`<svg class="pied-tampons">`, sous la phrase) est la signature de la
   marque : sept tampons citron cochés, deux tampons vides en pointillé, un cadeau citron au ruban sapin. Décorative
   (`aria-hidden="true"`, `focusable="false"`, aucun texte), dessinée par `charte.css` (classes `plein`, `coche`, `vide`,
-  `cadeau`, `ruban`) : chaque tampon grossit à peine l'un après l'autre toutes les 7 s ; rien ne bouge en mouvement
-  réduit. La même ligne, mot pour mot, sur les sept pages.
+  `cadeau`, `ruban`) : chaque tampon grossit à peine l'un après l'autre, une seule fois, quand la rangée arrive à
+  l'écran (`site.js` lui ajoute `.pose`) ; sans script elle reste immobile ; rien ne bouge en mouvement réduit. La même
+  ligne, mot pour mot, sur les sept pages.
 
 ### Le bandeau de consentement et Clarity (consentement.js)
 
@@ -283,7 +284,8 @@ pas au contenu de `<main>` des mentions légales (validé le 30/10, cd72817) : s
 - Mesuré le 13/12, à seize fenêtres de 1920 × 1080 à 320 × 568 (dont 1440 × 789, 1536 × 730, 1366 × 657, 1280 × 720) :
   aucun morceau n'en recouvre un autre, ni une étiquette, ni la légende, ni le bouton ; sur ordinateur, tout le héros
   tient dans le premier écran dès 650 px de haut.
-- Le bouton d'arrêt au clavier (`.bande-arret`, invisible tant qu'il n'a pas le focus), la bande des métiers
+- Le bouton d'arrêt au clavier (`.bande-arret`, « Arrêter les animations », invisible tant qu'il n'a pas le focus : il
+  arrête et relance les bandes, les dessins vivants et la rangée de tampons du pied), la bande des métiers
   (`.bande-metiers`, pleine largeur entre deux filets), `.avec` (le titre, puis les noms en pastilles qui défilent :
   `.bande-avec`) — les bandes et le bouton : `bandes.css`, `bandes.js`, règles dans `CLAUDE.md` ; `.presentoirs`
   (l'éventail), `.film` (deux vidéos : paysage / verticale sous 48rem, `preload="none"` : rien n'est téléchargé avant
@@ -305,7 +307,8 @@ pas au contenu de `<main>` des mentions légales (validé le 30/10, cd72817) : s
 
   Mouvements : `illu-fond` (immobile), `-tourne`, `-pointe`, `-penche`, `-saute-1/2/3`, `-saute-gain`, `-plane`, `-bat`,
   `-marche`, `-flotte-a`, `-flotte-b`. `--ox` / `--oy` : le centre de rotation ou d'appui. Tous les calques sont posés
-  d'emblée ; `illus.js` ajoute `.hors-ecran` (pause) aux dessins qui ne sont pas à l'écran ; mouvement réduit : aucun
+  d'emblée ; `illus.js` ajoute `.hors-ecran` (pause) aux dessins qui ne sont pas à l'écran, le bouton d'arrêt
+  (`bandes.js`) leur pose `.en-pause` ; mouvement réduit : aucun
   mouvement. Sous 40rem, `.illu` occupe deux rangées de la grille de son étape (comme l'image d'avant). Repli sans
   `aspect-ratio` : `.illu::before`.
 - Apostrophes : `’` (typographique) dans tout le texte des pages, depuis le 30/10 (aide et mentions exceptées : contenu

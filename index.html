@@ -96,9 +96,9 @@
   <!-- LA BANDE DES MÉTIERS : pleine largeur, juste sous le héros.
        bandes.css la fait défiler sans script ; quatre copies de la liste, les trois dernières cachées aux lecteurs d'écran
        (role="list" : Safari ne lit pas comme une liste un <ul> sans puces).
-       Le bouton qui la précède arrête ou relance les deux bandes au clavier : invisible tant qu'il n'a pas le focus,
-       montré par bandes.js (sans script, il ne servirait à rien). -->
-  <button type="button" class="btn btn-second bande-arret" data-bandes-arret data-relancer="Relancer le défilement" hidden>Arrêter le défilement</button>
+       Le bouton qui la précède arrête ou relance au clavier tout ce qui bouge en boucle sur la page (les deux bandes,
+       les dessins vivants) : invisible tant qu'il n'a pas le focus, montré par bandes.js (sans script, il ne servirait à rien). -->
+  <button type="button" class="btn btn-second bande-arret" data-animations-arret data-relancer="Relancer les animations" hidden>Arrêter les animations</button>
   <div class="bande bande-metiers" data-bande>
     <div class="bande-piste">
       <ul class="bande-liste" role="list" aria-label="Pensé pour ces commerces"><li>Boulangerie</li><li>Restaurant</li><li>Snack</li><li>Café</li><li>Coiffeur</li><li>Fleuriste</li><li>Primeur</li><li>Fromager</li><li>Pâtisserie</li><li>Caviste</li><li>Épicerie fine</li><li>Boucherie</li></ul>
