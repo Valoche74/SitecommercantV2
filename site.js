@@ -240,19 +240,23 @@
 
   /* ── 5. Rangée de tampons du pied (<svg class="pied-tampons">, charte.css) ──
      Chaque tampon grossit à peine, l'un après l'autre, une seule fois : quand la moitié de la rangée est à l'écran,
-     elle reçoit .pose (et n'est plus surveillée). Rien en mouvement réduit ; sans script ou sans IntersectionObserver,
-     elle reste immobile, entièrement visible. */
+     elle reçoit .pose (et n'est plus surveillée). Si elle dépasse déjà par le haut de l'écran (par exemple après un
+     saut tout en bas de la page, sur un petit écran), elle ne sera pas plus visible en descendant : elle reçoit
+     .pose dès qu'un morceau est à l'écran. Rien en mouvement réduit ; sans script ou sans
+     IntersectionObserver, elle reste immobile, entièrement visible. */
   isoler('tampons du pied', function(){
     if (mouvementReduit || !('IntersectionObserver' in window)) return;
     var rangees = tous('.pied-tampons');
     if (!rangees.length) return;
     var veille = new IntersectionObserver(function(entrees){
       entrees.forEach(function(e){
-        if (!e.isIntersecting) return;
+        if (!e.isIntersecting || e.intersectionRatio <= 0) return;
+        var coupeeEnHaut = !!e.rootBounds && e.boundingClientRect.top < e.rootBounds.top;
+        if (e.intersectionRatio < 0.5 && !coupeeEnHaut) return;
         e.target.classList.add('pose');
         veille.unobserve(e.target);
       });
-    }, { threshold: 0.5 });
+    }, { threshold: [0, 0.5] });
     rangees.forEach(function(r){ veille.observe(r); });
   });
 

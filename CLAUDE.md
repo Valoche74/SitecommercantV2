@@ -127,7 +127,10 @@ crème, nuit en haut de page) et « accueil simplifié » d'avant.
 - **`site.js`** : le menu téléphone (un `<details>` qui s'ouvre sans script ; le script le referme avec Échap, un clic
   dehors, un lien), `window.PerifySite.mouvementReduit`, `window.PerifyCompteur` (pour `calcul.js`), l'e-mail assemblé
   (`#lienMail`, `[data-mail]`, `window.PerifyMail`), et la rangée de tampons du pied qui se pose une fois à l'écran
-  (`.pose`, rien en mouvement réduit). `accueil.js` et `parcours.css` n'existent plus.
+  (`.pose`, rien en mouvement réduit) : quand la moitié de la rangée est visible, OU dès qu'un morceau l'est si elle
+  dépasse par le haut de l'écran. Le second cas n'est pas un détail : sur le calculateur à 320 × 568, un saut tout en
+  bas de la page la laisse visible à 38 % seulement, coupée par le haut, et le seuil de 50 % seul ne la posait jamais
+  (22/12). `accueil.js` et `parcours.css` n'existent plus.
 - L'en-tête et le pied sont **identiques sur les sept pages** (seul `aria-current` change) : une retouche se reporte
   partout. HTML prêt à copier et mode d'emploi : **`_GABARIT.md`**.
 

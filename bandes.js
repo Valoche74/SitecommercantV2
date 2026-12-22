@@ -1,6 +1,7 @@
 /* bandes.js — les bandes qui défilent de l'accueil (bandes.css les fait tourner sans ce script), et l'arrêt de tout ce
    qui bouge en boucle sur la page.
-   Ce script ajoute trois choses (tout ce qui bouge doit pouvoir s'arrêter, à la souris, au doigt et au clavier) :
+   Tout ce qui bouge doit pouvoir s'arrêter : les bandes, à la souris, au doigt et au clavier ; les dessins vivants et
+   la rangée de tampons du pied, au clavier seulement (par le bouton ci-dessous). Ce script ajoute trois choses :
    - la pause quand une bande sort de l'écran (.hors-ecran), pour ne rien animer d'invisible ;
    - la pause d'une bande au toucher ou au clic (.en-pause), un second geste relance ;
    - le bouton [data-animations-arret], pour le clavier : caché par l'attribut hidden tant que ce script ne tourne pas,
